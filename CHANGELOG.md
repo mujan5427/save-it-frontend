@@ -1,3 +1,10 @@
+# [1.5.0](https://github.com/mujan5427/save-it-frontend/compare/v1.4.3...v1.5.0) (2026-02-18)
+
+
+### Features
+
+* **bookmarks:** add bookmarks page with API integration and loading states; update Next.js config for API rewrites ([40af1c1](https://github.com/mujan5427/save-it-frontend/commit/40af1c1ade5ea3b207b19d2882871d8614cb6175))
+
 ## [1.4.3](https://github.com/mujan5427/save-it-frontend/compare/v1.4.2...v1.4.3) (2026-02-18)
 
 ## [1.4.2](https://github.com/mujan5427/save-it-frontend/compare/v1.4.1...v1.4.2) (2026-02-18)
