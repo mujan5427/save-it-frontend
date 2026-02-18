@@ -1,50 +1,75 @@
-"use client";
+'use client';
 
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import type { User } from '@supabase/supabase-js';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
+import { getSupabase } from '@/utils/supabase/client';
 
 type AuthState = {
-  user: string | null;
-  login: (user: string) => void;
-  logout: () => void;
+  user: User | null;
+  isLoading: boolean;
+  sendMagicLink: (email: string) => Promise<{ error: Error | null }>;
+  logout: () => Promise<void>;
 };
-
-const AUTH_STORAGE_KEY = 'saveit_user';
 
 const AuthContext = createContext<AuthState | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<string | null>(null);
+  const [user, setUser] = useState<User | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const supabase = useMemo(() => getSupabase(), []);
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(AUTH_STORAGE_KEY);
-      setUser(saved && saved.trim() ? saved : null);
-    } catch {
-      setUser(null);
-    }
-  }, []);
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setUser(session?.user ?? null);
+      setIsLoading(false);
+    });
 
-  const login = useCallback((nextUser: string) => {
-    const normalized = nextUser.trim();
-    setUser(normalized || null);
-    try {
-      if (normalized) window.localStorage.setItem(AUTH_STORAGE_KEY, normalized);
-      else window.localStorage.removeItem(AUTH_STORAGE_KEY);
-    } catch {
-      // ignore
-    }
-  }, []);
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
 
-  const logout = useCallback(() => {
-    setUser(null);
-    try {
-      window.localStorage.removeItem(AUTH_STORAGE_KEY);
-    } catch {
-      // ignore
-    }
-  }, []);
+    return () => subscription.unsubscribe();
+  }, [supabase]);
 
-  const value = useMemo<AuthState>(() => ({ user, login, logout }), [user, login, logout]);
+  const sendMagicLink = useCallback(
+    async (email: string) => {
+      const trimmed = email.trim();
+      if (!trimmed) return { error: new Error('請輸入 Email') };
+
+      try {
+        const origin =
+          typeof window !== 'undefined' ? window.location.origin : '';
+        const { error } = await supabase.auth.signInWithOtp({
+          email: trimmed,
+          options: {
+            emailRedirectTo: `${origin}/auth/confirm`,
+          },
+        });
+        return { error: error ?? null };
+      } catch (e) {
+        return { error: e instanceof Error ? e : new Error(String(e)) };
+      }
+    },
+    [supabase],
+  );
+
+  const logout = useCallback(async () => {
+    await supabase.auth.signOut();
+  }, [supabase]);
+
+  const value = useMemo<AuthState>(
+    () => ({ user, isLoading, sendMagicLink, logout }),
+    [user, isLoading, sendMagicLink, logout],
+  );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

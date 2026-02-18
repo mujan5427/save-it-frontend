@@ -10,9 +10,15 @@ function firstGrapheme(value: string) {
   return Array.from(trimmed)[0] ?? '';
 }
 
+function displayEmail(user: { email?: string | null } | null) {
+  if (!user) return null;
+  return user.email ?? null;
+}
+
 export function AppHeader() {
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, isLoading, logout } = useAuth();
+  const email = displayEmail(user);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-zinc-200/60 bg-white/80 backdrop-blur dark:border-white/10 dark:bg-black/60">
@@ -28,7 +34,9 @@ export function AppHeader() {
         </Link>
 
         <div className="flex items-center gap-3">
-          {!user ? (
+          {isLoading ? (
+            <span className="text-sm text-zinc-500 dark:text-zinc-400">載入中…</span>
+          ) : !email ? (
             <button
               type="button"
               onClick={() => router.push('/login')}
@@ -37,12 +45,21 @@ export function AppHeader() {
               未登入
             </button>
           ) : (
-            <div
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-zinc-900 text-sm font-semibold text-white dark:bg-white dark:text-black"
-              aria-label={`已登入：${user}`}
-              title={user}
-            >
-              {firstGrapheme(user).toUpperCase()}
+            <div className="flex items-center gap-2">
+              <div
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-zinc-900 text-sm font-semibold text-white dark:bg-white dark:text-black"
+                aria-label={`已登入：${email}`}
+                title={email}
+              >
+                {firstGrapheme(email).toUpperCase()}
+              </div>
+              <button
+                type="button"
+                onClick={() => logout()}
+                className="text-sm text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200"
+              >
+                登出
+              </button>
             </div>
           )}
         </div>

@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import { Suspense } from 'react';
 import './globals.css';
 import { AuthProvider } from './providers';
 import { AppHeader } from './_components/AppHeader';
+import { AuthUrlErrorHandler } from './_components/AuthUrlErrorHandler';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -30,6 +32,9 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <AuthProvider>
+          <Suspense fallback={null}>
+            <AuthUrlErrorHandler />
+          </Suspense>
           <div className="min-h-dvh bg-zinc-50 text-zinc-950 dark:bg-black dark:text-zinc-50">
             <AppHeader />
             <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
