@@ -1,3 +1,10 @@
+# [1.4.0](https://github.com/mujan5427/save-it-frontend/compare/v1.3.1...v1.4.0) (2026-02-18)
+
+
+### Features
+
+* **auth:** wrap login and confirmation pages in Suspense for improved loading experience ([26ba9dc](https://github.com/mujan5427/save-it-frontend/commit/26ba9dce4feffd74eb777af90f627ed4c2d61cab))
+
 ## [1.3.1](https://github.com/mujan5427/save-it-frontend/compare/v1.3.0...v1.3.1) (2026-02-18)
 
 
