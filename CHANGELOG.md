@@ -1,3 +1,10 @@
+# [1.2.0](https://github.com/mujan5427/save-it-frontend/compare/v1.1.0...v1.2.0) (2026-02-18)
+
+
+### Features
+
+* **auth:** integrate Supabase for authentication; enhance login and confirmation flows ([fc85bf6](https://github.com/mujan5427/save-it-frontend/commit/fc85bf6dd12d5a8d64aa6baafb364dccc8e4c58b))
+
 # [1.1.0](https://github.com/mujan5427/save-it-frontend/compare/v1.0.1...v1.1.0) (2026-02-18)
 
 
