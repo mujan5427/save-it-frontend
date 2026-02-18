@@ -1,10 +1,10 @@
 'use client';
 
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { getSupabase } from '@/utils/supabase/client';
 
-export default function AuthConfirmPage() {
+function AuthConfirmContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [message, setMessage] = useState<string>('正在確認登入…');
@@ -69,5 +69,13 @@ export default function AuthConfirmPage() {
         <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-500">正在導向首頁…</p>
       )}
     </div>
+  );
+}
+
+export default function AuthConfirmPage() {
+  return (
+    <Suspense fallback={<div className="mx-auto max-w-md pt-8 text-center text-sm text-zinc-500">正在確認登入…</div>}>
+      <AuthConfirmContent />
+    </Suspense>
   );
 }
