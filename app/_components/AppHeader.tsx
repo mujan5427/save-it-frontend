@@ -23,17 +23,27 @@ export function AppHeader() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-zinc-200/60 bg-white/80 backdrop-blur dark:border-white/10 dark:bg-black/60">
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link
-          href="/"
-          className="flex items-center gap-2 rounded-md px-2 py-1 text-sm font-semibold tracking-tight text-zinc-950 hover:bg-zinc-100 dark:text-zinc-50 dark:hover:bg-white/10"
-        >
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-zinc-900 text-xs font-bold text-white dark:bg-white dark:text-black">
-            SI
-          </span>
-          <span className="hidden sm:block">Save It</span>
-        </Link>
+        <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-4">
+          <Link
+            href="/"
+            className="flex shrink-0 items-center gap-2 rounded-md px-2 py-1 text-sm font-semibold tracking-tight text-zinc-950 hover:bg-zinc-100 dark:text-zinc-50 dark:hover:bg-white/10"
+          >
+            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-zinc-900 text-xs font-bold text-white dark:bg-white dark:text-black">
+              SI
+            </span>
+            <span className="hidden sm:block">Save It</span>
+          </Link>
+          {email && (
+            <Link
+              href="/bookmarks"
+              className="shrink-0 rounded-md px-2 py-1.5 text-sm font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-zinc-50"
+            >
+              書籤
+            </Link>
+          )}
+        </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           {isLoading ? (
             <span className="text-sm text-zinc-500 dark:text-zinc-400">載入中…</span>
           ) : !email ? (
