@@ -1,3 +1,10 @@
+## [1.3.1](https://github.com/mujan5427/save-it-frontend/compare/v1.3.0...v1.3.1) (2026-02-18)
+
+
+### Bug Fixes
+
+* **supabase:** handle missing environment variables in Supabase client creation to prevent crashes ([764c4f6](https://github.com/mujan5427/save-it-frontend/commit/764c4f685eda9c761fc307408c6d36769daf2e7d))
+
 # [1.3.0](https://github.com/mujan5427/save-it-frontend/compare/v1.2.0...v1.3.0) (2026-02-18)
 
 
