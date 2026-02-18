@@ -1,12 +1,17 @@
-import { getSupabase } from '@/utils/supabase/server';
-import { cookies } from 'next/headers';
+'use client';
 
-export const dynamic = 'force-dynamic';
+import { useAuth } from './providers';
 
-export default async function Home() {
-  const cookieStore = await cookies();
-  const supabase = await getSupabase(cookieStore);
-  const { data: { user } } = await supabase.auth.getUser();
+export default function Home() {
+  const { user, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="space-y-4">
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">載入中…</p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-4">
@@ -16,7 +21,7 @@ export default async function Home() {
         </p>
       ) : (
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          未登入。Supabase server client 已串接（cookies + middleware 刷新 session）。
+          未登入。Supabase client 已串接（登入後會顯示 session）。
         </p>
       )}
     </div>

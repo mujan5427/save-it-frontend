@@ -11,22 +11,20 @@ RUN pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm run build
 
-# Production stage
+# Production stage: serve static export (no SSR)
 FROM node:20-bookworm-slim
-
-RUN corepack enable && corepack prepare pnpm@9.15.0 --activate
 
 WORKDIR /app
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
-# Render 會注入 PORT=10000，應用必須監聽此 port；綁定 0.0.0.0 才能接受外部連線
-ENV HOSTNAME=0.0.0.0
+# Render 會注入 PORT=10000
+ENV PORT=3000
 
-COPY --from=builder /app/public ./public
-COPY --from=builder /app/.next/standalone ./
-COPY --from=builder /app/.next/static ./.next/static
+COPY --from=builder /app/out ./out
+
+RUN npm install -g serve
 
 EXPOSE 3000
 
-CMD ["node", "server.js"]
+CMD ["sh", "-c", "serve out -l ${PORT}"]
