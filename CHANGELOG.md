@@ -1,3 +1,10 @@
+# [1.3.0](https://github.com/mujan5427/save-it-frontend/compare/v1.2.0...v1.3.0) (2026-02-18)
+
+
+### Features
+
+* **page:** enable dynamic rendering for the Home component ([bc6479f](https://github.com/mujan5427/save-it-frontend/commit/bc6479f6b3414dd18dcab0eccdbc8345fe956a1e))
+
 # [1.2.0](https://github.com/mujan5427/save-it-frontend/compare/v1.1.0...v1.2.0) (2026-02-18)
 
 
