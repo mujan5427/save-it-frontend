@@ -1,3 +1,10 @@
+# [1.1.0](https://github.com/mujan5427/save-it-frontend/compare/v1.0.1...v1.1.0) (2026-02-18)
+
+
+### Features
+
+* **auth:** implement authentication context and login page; update layout with AuthProvider and AppHeader ([31eee8c](https://github.com/mujan5427/save-it-frontend/commit/31eee8c8b437ba03a8aeff3900e604d835029177))
+
 ## [1.0.1](https://github.com/mujan5427/save-it-frontend/compare/v1.0.0...v1.0.1) (2026-02-18)
 
 # 1.0.0 (2026-02-18)
