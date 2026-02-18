@@ -1,11 +1,11 @@
-import { createClient } from '@/utils/supabase/server';
+import { getSupabase } from '@/utils/supabase/server';
 import { cookies } from 'next/headers';
 
 export const dynamic = 'force-dynamic';
 
 export default async function Home() {
   const cookieStore = await cookies();
-  const supabase = await createClient(cookieStore);
+  const supabase = await getSupabase(cookieStore);
   const { data: { user } } = await supabase.auth.getUser();
 
   return (

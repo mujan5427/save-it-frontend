@@ -1,15 +1,15 @@
 import { createBrowserClient } from '@supabase/ssr';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY;
-
 let singleton: SupabaseClient | null = null;
 
-/** 單一 browser client 實例。Supabase 寄出的信為 PKCE 連結時使用 flowType: 'pkce'，點連結後會導回 /auth/confirm?code=xxx。 */
+/** Request/執行時才讀 env 並建立 client，不在 build 階段初始化。單一 browser 實例。 */
 export function getSupabase(): SupabaseClient {
   if (singleton) return singleton;
-  singleton = createBrowserClient(supabaseUrl!, supabaseKey!, {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY;
+  if (!url || !key) throw new Error('Missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY');
+  singleton = createBrowserClient(url, key, {
     auth: {
       flowType: 'pkce',
       detectSessionInUrl: true,
