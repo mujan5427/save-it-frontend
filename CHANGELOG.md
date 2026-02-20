@@ -1,3 +1,10 @@
+## [1.5.3](https://github.com/mujan5427/save-it-frontend/compare/v1.5.2...v1.5.3) (2026-02-20)
+
+
+### Bug Fixes
+
+* **auth:** update authentication flow to use OTP verification instead of magic links ([5a58b97](https://github.com/mujan5427/save-it-frontend/commit/5a58b970d18745275fc770e0423d03a4228c755b))
+
 ## [1.5.2](https://github.com/mujan5427/save-it-frontend/compare/v1.5.1...v1.5.2) (2026-02-20)
 
 
