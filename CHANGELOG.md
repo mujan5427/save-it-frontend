@@ -1,3 +1,10 @@
+## [1.5.4](https://github.com/mujan5427/save-it-frontend/compare/v1.5.3...v1.5.4) (2026-02-20)
+
+
+### Bug Fixes
+
+* **auth:** update login flow to manage code step visibility based on status ([b89d959](https://github.com/mujan5427/save-it-frontend/commit/b89d959a37fb6a563f7f089f422bd017a5df7eed))
+
 ## [1.5.3](https://github.com/mujan5427/save-it-frontend/compare/v1.5.2...v1.5.3) (2026-02-20)
 
 
