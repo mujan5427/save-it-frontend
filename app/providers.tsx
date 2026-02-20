@@ -14,7 +14,11 @@ import { getSupabase } from '@/utils/supabase/client';
 type AuthState = {
   user: User | null;
   isLoading: boolean;
-  sendMagicLink: (email: string) => Promise<{ error: Error | null }>;
+  sendOtpCode: (email: string) => Promise<{ error: Error | null }>;
+  verifyOtp: (
+    email: string,
+    token: string,
+  ) => Promise<{ error: Error | null }>;
   logout: () => Promise<void>;
 };
 
@@ -64,19 +68,38 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => subscription.unsubscribe();
   }, [supabase]);
 
-  const sendMagicLink = useCallback(
+  /** 寄送 6 位數驗證碼到信箱（需在 Supabase 後台將 Magic Link 信改為顯示 {{ .Token }}） */
+  const sendOtpCode = useCallback(
     async (email: string) => {
       const trimmed = email.trim();
       if (!trimmed) return { error: new Error('請輸入 Email') };
 
       try {
-        const origin =
-          typeof window !== 'undefined' ? window.location.origin : '';
         const { error } = await supabase.auth.signInWithOtp({
           email: trimmed,
-          options: {
-            emailRedirectTo: `${origin}/auth/confirm`,
-          },
+          options: { shouldCreateUser: true },
+        });
+        return { error: error ?? null };
+      } catch (e) {
+        return { error: e instanceof Error ? e : new Error(String(e)) };
+      }
+    },
+    [supabase],
+  );
+
+  /** 用信箱收到的 6 位數驗證碼換取 session */
+  const verifyOtp = useCallback(
+    async (email: string, token: string) => {
+      const trimmedEmail = email.trim();
+      const trimmedToken = token.trim().replace(/\s/g, '');
+      if (!trimmedEmail) return { error: new Error('請輸入 Email') };
+      if (!trimmedToken) return { error: new Error('請輸入驗證碼') };
+
+      try {
+        const { error } = await supabase.auth.verifyOtp({
+          email: trimmedEmail,
+          token: trimmedToken,
+          type: 'email',
         });
         return { error: error ?? null };
       } catch (e) {
@@ -91,8 +114,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [supabase]);
 
   const value = useMemo<AuthState>(
-    () => ({ user, isLoading, sendMagicLink, logout }),
-    [user, isLoading, sendMagicLink, logout],
+    () => ({
+      user,
+      isLoading,
+      sendOtpCode,
+      verifyOtp,
+      logout,
+    }),
+    [user, isLoading, sendOtpCode, verifyOtp, logout],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
