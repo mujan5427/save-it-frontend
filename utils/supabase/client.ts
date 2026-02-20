@@ -17,7 +17,7 @@ export function getSupabase(): SupabaseClient {
   }
   singleton = createBrowserClient(url, key, {
     auth: {
-      flowType: 'pkce',
+      flowType: 'implicit',
       detectSessionInUrl: true,
     },
   });

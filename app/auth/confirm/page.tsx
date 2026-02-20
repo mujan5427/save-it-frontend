@@ -16,8 +16,12 @@ function AuthConfirmContent() {
     const errorCode = searchParams.get('error_code');
     const errorDesc = searchParams.get('error_description');
 
-    if (errorCode || searchParams.get('error')) {
-      setMessage(errorDesc || '登入失敗，請重新申請登入信。');
+    const errorParam = searchParams.get('error');
+    if (errorCode || errorParam !== null) {
+      setMessage(
+        errorDesc ||
+          (errorParam ? decodeURIComponent(errorParam) : '登入失敗，請重新申請登入信。'),
+      );
       return;
     }
 
@@ -29,7 +33,12 @@ function AuthConfirmContent() {
         .exchangeCodeForSession(code)
         .then(({ error }) => {
           if (error) {
-            setMessage(error.message || '驗證失敗，請重新申請登入信。');
+            const isPkceVerifierMissing = /code verifier|pkce/i.test(error.message);
+            setMessage(
+              isPkceVerifierMissing
+                ? '請在與申請登入信相同的瀏覽器或分頁中開啟此連結，或重新申請登入信。'
+                : error.message || '驗證失敗，請重新申請登入信。',
+            );
             return;
           }
           setMessage('登入成功');
