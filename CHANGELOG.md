@@ -1,3 +1,5 @@
+## [1.5.5](https://github.com/mujan5427/save-it-frontend/compare/v1.5.4...v1.5.5) (2026-02-20)
+
 ## [1.5.4](https://github.com/mujan5427/save-it-frontend/compare/v1.5.3...v1.5.4) (2026-02-20)
 
 
