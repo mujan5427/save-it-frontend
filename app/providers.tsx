@@ -20,16 +20,40 @@ type AuthState = {
 
 const AuthContext = createContext<AuthState | null>(null);
 
+function isInvalidRefreshTokenError(err: unknown): boolean {
+  if (!err || typeof err !== 'object') return false;
+  const msg =
+    'message' in err ? String((err as { message: unknown }).message) : '';
+  return /refresh token not found|invalid refresh token/i.test(msg);
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const supabase = useMemo(() => getSupabase(), []);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null);
-      setIsLoading(false);
-    });
+    async function initSession() {
+      try {
+        const { data: { session }, error } = await supabase.auth.getSession();
+        if (error && isInvalidRefreshTokenError(error)) {
+          await supabase.auth.signOut();
+          setUser(null);
+        } else if (!error) {
+          setUser(session?.user ?? null);
+        } else {
+          setUser(null);
+        }
+      } catch (e) {
+        if (isInvalidRefreshTokenError(e)) {
+          await supabase.auth.signOut();
+        }
+        setUser(null);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    initSession();
 
     const {
       data: { subscription },
