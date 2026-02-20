@@ -21,6 +21,8 @@ export function getApiBase(): string {
 export function apiUrl(path: string): string {
   const base = getApiBase();
   const p = path.startsWith('/') ? path : `/${path}`;
-  if (base === '' && typeof window !== 'undefined') return `/api/proxy${p}`;
+  // 僅在 localhost 使用 Next 代理；正式環境為 static export，無 proxy，必須用 NEXT_PUBLIC_API_URL
+  if (base === '' && typeof window !== 'undefined' && isDevWithProxy())
+    return `/api/proxy${p}`;
   return `${base}${p}`;
 }
