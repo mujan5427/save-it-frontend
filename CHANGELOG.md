@@ -1,3 +1,10 @@
+## [1.5.1](https://github.com/mujan5427/save-it-frontend/compare/v1.5.0...v1.5.1) (2026-02-20)
+
+
+### Bug Fixes
+
+* **auth:** improve session initialization and handle invalid refresh token errors in AuthProvider ([5f6ed1e](https://github.com/mujan5427/save-it-frontend/commit/5f6ed1e7121611996b1ac976c2b42c287459ff66))
+
 # [1.5.0](https://github.com/mujan5427/save-it-frontend/compare/v1.4.3...v1.5.0) (2026-02-18)
 
 
