@@ -1,3 +1,10 @@
+## [1.5.2](https://github.com/mujan5427/save-it-frontend/compare/v1.5.1...v1.5.2) (2026-02-20)
+
+
+### Bug Fixes
+
+* **auth:** enhance error handling in AuthConfirmContent and update authentication flow type to implicit ([489dfa8](https://github.com/mujan5427/save-it-frontend/commit/489dfa894dda948ae0a299b2a2d1dcf503763e97))
+
 ## [1.5.1](https://github.com/mujan5427/save-it-frontend/compare/v1.5.0...v1.5.1) (2026-02-20)
 
 
