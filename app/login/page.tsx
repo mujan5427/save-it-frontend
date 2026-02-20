@@ -17,7 +17,13 @@ function LoginContent() {
     'idle' | 'sending' | 'sent' | 'verifying' | 'error'
   >('idle');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const showCodeStep = status === 'sent';
+  const [codeStepReached, setCodeStepReached] = useState(false);
+  useEffect(() => {
+    if (status === 'sent') setCodeStepReached(true);
+  }, [status]);
+  const showCodeStep =
+    codeStepReached &&
+    (status === 'sent' || status === 'verifying' || status === 'sending');
 
   useEffect(() => {
     const msg = searchParams.get('message');
