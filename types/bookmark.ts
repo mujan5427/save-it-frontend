@@ -6,6 +6,7 @@ export interface Bookmark {
   creator_email: string;
   cover_photo_url: string | null;
   title: string | null;
+  description: string | null;
   og_status: OgStatus;
   createdAt: string;
 }
