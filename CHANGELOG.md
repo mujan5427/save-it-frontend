@@ -1,3 +1,10 @@
+# [1.6.0](https://github.com/mujan5427/save-it-frontend/compare/v1.5.6...v1.6.0) (2026-02-21)
+
+
+### Features
+
+* **bookmark:** add description field to Bookmark interface ([7f240b3](https://github.com/mujan5427/save-it-frontend/commit/7f240b38207c4c41ab1c809507f2787f580c7dc3))
+
 ## [1.5.6](https://github.com/mujan5427/save-it-frontend/compare/v1.5.5...v1.5.6) (2026-02-20)
 
 ## [1.5.5](https://github.com/mujan5427/save-it-frontend/compare/v1.5.4...v1.5.5) (2026-02-20)
