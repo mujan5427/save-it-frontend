@@ -26,6 +26,13 @@ function BookmarkCard({ b }: { b: Bookmark }) {
   const displayTitle = b.title?.trim() || b.url;
   const isLongUrl = !b.title && b.url.length > 60;
 
+  const isThreads = b.url?.includes('threads.com') ?? false;
+  const cdnBase = (process.env.NEXT_PUBLIC_CDN_URL ?? '').replace(/\/$/, '');
+  const imageSrc = isThreads && b.thumbnail_url && cdnBase
+    ? `${cdnBase}/${b.thumbnail_url}`
+    : b.cover_photo_url ?? '';
+  const showImage = !!imageSrc;
+
   return (
     <a
       href={b.url}
@@ -33,10 +40,10 @@ function BookmarkCard({ b }: { b: Bookmark }) {
       rel="noopener noreferrer"
       className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm transition hover:border-zinc-300 hover:shadow-md dark:border-white/10 dark:bg-white/5 dark:hover:border-white/20"
     >
-      {b.cover_photo_url ? (
+      {showImage ? (
         <div className="relative aspect-video w-full overflow-hidden bg-zinc-100 dark:bg-zinc-900">
           <img
-            src={b.cover_photo_url}
+            src={imageSrc}
             alt=""
             className="h-full w-full object-cover transition group-hover:scale-[1.02]"
           />

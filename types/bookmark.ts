@@ -5,6 +5,7 @@ export interface Bookmark {
   url: string;
   creator_email: string;
   cover_photo_url: string | null;
+  thumbnail_url?: string | null;
   title: string | null;
   description: string | null;
   og_status: OgStatus;
