@@ -1,3 +1,10 @@
+# [1.7.0](https://github.com/mujan5427/save-it-frontend/compare/v1.6.0...v1.7.0) (2026-02-23)
+
+
+### Features
+
+* **bookmark:** add thumbnail_url to Bookmark interface and update BookmarkCard to display thumbnail images from threads.com ([44e0e66](https://github.com/mujan5427/save-it-frontend/commit/44e0e660d7e122996280bb1e00f2109531dd9029))
+
 # [1.6.0](https://github.com/mujan5427/save-it-frontend/compare/v1.5.6...v1.6.0) (2026-02-21)
 
 
