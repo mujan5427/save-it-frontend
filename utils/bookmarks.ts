@@ -2,7 +2,9 @@ import { apiUrl, getApiBase } from './api';
 import type { Bookmark, BookmarksResponse } from '@/types/bookmark';
 import type { Category } from '@/types/bookmark';
 
-export async function fetchBookmarks(creatorEmail: string): Promise<Bookmark[]> {
+export async function fetchBookmarks(
+  creatorEmail: string,
+): Promise<Bookmark[]> {
   const email = encodeURIComponent(creatorEmail);
   const url = apiUrl(`/bookmarks?creator_email=${email}`);
   const res = await fetch(url);
@@ -14,7 +16,10 @@ export async function fetchBookmarks(creatorEmail: string): Promise<Bookmark[]> 
 export async function updateBookmarkCustom(
   id: string,
   creatorEmail: string,
-  data: { custom_title?: string | null; custom_cover_photo_url?: string | null }
+  data: {
+    custom_title?: string | null;
+    custom_cover_photo_url?: string | null;
+  },
 ): Promise<void> {
   const url = apiUrl(`/bookmarks/${id}`);
   const res = await fetch(url, {
@@ -22,7 +27,9 @@ export async function updateBookmarkCustom(
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       creator_email: creatorEmail,
-      ...(data.custom_title !== undefined && { custom_title: data.custom_title }),
+      ...(data.custom_title !== undefined && {
+        custom_title: data.custom_title,
+      }),
       ...(data.custom_cover_photo_url !== undefined && {
         custom_cover_photo_url: data.custom_cover_photo_url,
       }),
@@ -31,7 +38,10 @@ export async function updateBookmarkCustom(
   if (!res.ok) throw new Error(res.status === 404 ? '書籤不存在' : '更新失敗');
 }
 
-export async function deleteBookmarks(ids: string[], creatorEmail: string): Promise<{ deletedCount: number }> {
+export async function deleteBookmarks(
+  ids: string[],
+  creatorEmail: string,
+): Promise<{ deletedCount: number }> {
   const url = apiUrl('/bookmarks');
   const res = await fetch(url, {
     method: 'DELETE',
@@ -46,18 +56,25 @@ export async function deleteBookmarks(ids: string[], creatorEmail: string): Prom
 export async function assignBookmarkToCategory(
   bookmarkId: string,
   creatorEmail: string,
-  categoryId: string | null
+  categoryId: string | null,
 ): Promise<void> {
   const url = apiUrl(`/bookmarks/${bookmarkId}/category`);
   const res = await fetch(url, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ creator_email: creatorEmail, category_id: categoryId }),
+    body: JSON.stringify({
+      creator_email: creatorEmail,
+      category_id: categoryId,
+    }),
   });
-  if (!res.ok) throw new Error(res.status === 404 ? '書籤或分類不存在' : '更新失敗');
+  if (!res.ok)
+    throw new Error(res.status === 404 ? '書籤或分類不存在' : '更新失敗');
 }
 
-export async function uploadImage(file: File, creatorEmail: string): Promise<string> {
+export async function uploadImage(
+  file: File,
+  creatorEmail: string,
+): Promise<string> {
   const url = apiUrl('/uploads/image');
   const form = new FormData();
   form.append('file', file);
@@ -66,6 +83,6 @@ export async function uploadImage(file: File, creatorEmail: string): Promise<str
   if (!res.ok) throw new Error('上傳失敗');
   const json = (await res.json()) as { key: string };
   const base = getApiBase();
-  const path = base ? `${base}/images/${json.key}` : `/api/proxy/images/${json.key}`;
+  const path = json.key;
   return path;
 }
