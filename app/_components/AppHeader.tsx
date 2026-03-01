@@ -42,7 +42,8 @@ export function AppHeader() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const currentLocaleLabel = locale === 'zh-tw' ? t('header.localeZhTw') : t('header.localeEnUs');
+  const currentLocaleLabel =
+    locale === 'zh-tw' ? t('header.localeZhTw') : t('header.localeEnUs');
 
   const switchLocale = (newLocale: Locale) => {
     setLocaleMenuOpen(false);
@@ -55,7 +56,7 @@ export function AppHeader() {
     <header className="sticky top-0 z-50 w-full border-b border-zinc-200/60 bg-white/80 backdrop-blur dark:border-white/10 dark:bg-black/60">
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-4">
-          <Link
+          {/* <Link
             href={`/${locale}`}
             className="flex shrink-0 items-center gap-2 rounded-md px-2 py-1 text-sm font-semibold tracking-tight text-zinc-950 hover:bg-zinc-100 dark:text-zinc-50 dark:hover:bg-white/10"
           >
@@ -63,7 +64,7 @@ export function AppHeader() {
               SI
             </span>
             <span className="hidden sm:block">{t('header.appName')}</span>
-          </Link>
+          </Link> */}
           {email && (
             <>
               <Link
@@ -109,7 +110,9 @@ export function AppHeader() {
             ) : null}
           </div>
           {isLoading ? (
-            <span className="text-sm text-zinc-500 dark:text-zinc-400">{t('common.loading')}</span>
+            <span className="text-sm text-zinc-500 dark:text-zinc-400">
+              {t('common.loading')}
+            </span>
           ) : !email ? (
             <button
               type="button"
