@@ -1,3 +1,5 @@
+## [1.12.1](https://github.com/mujan5427/save-it-frontend/compare/v1.12.0...v1.12.1) (2026-03-01)
+
 # [1.12.0](https://github.com/mujan5427/save-it-frontend/compare/v1.11.0...v1.12.0) (2026-03-01)
 
 
