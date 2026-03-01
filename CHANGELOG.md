@@ -1,3 +1,10 @@
+# [1.10.0](https://github.com/mujan5427/save-it-frontend/compare/v1.9.0...v1.10.0) (2026-03-01)
+
+
+### Features
+
+* **docker:** add NEXT_PUBLIC_CDN_URL environment variable to Dockerfile ([567a910](https://github.com/mujan5427/save-it-frontend/commit/567a91019a13fd683fc8e5f72b040cf4f0f1e971))
+
 # [1.9.0](https://github.com/mujan5427/save-it-frontend/compare/v1.8.3...v1.9.0) (2026-03-01)
 
 
