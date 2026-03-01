@@ -512,14 +512,16 @@ function EditBookmarkModal({
 }
 
 function bookmarkImageSrc(b: Bookmark): string {
-  if (b.custom_cover_photo_url?.trim()) return b.custom_cover_photo_url.trim();
-  const cdnBase =
-    typeof process !== 'undefined' && process.env?.NEXT_PUBLIC_CDN_URL
-      ? String(process.env.NEXT_PUBLIC_CDN_URL).replace(/\/$/, '')
-      : '';
-  const isThreads = b.url?.includes('threads.com') ?? false;
-  if (isThreads && b.thumbnail_url && cdnBase)
-    return `${cdnBase}/${b.thumbnail_url}`;
+  const customCoverPhotoUrl = b.custom_cover_photo_url?.trim();
+  const thumbnailUrl = b.thumbnail_url?.trim();
+
+  if (customCoverPhotoUrl) {
+    return `${process.env.NEXT_PUBLIC_CDN_URL}/${customCoverPhotoUrl.replace(/^\//, '')}`;
+  }
+
+  if (thumbnailUrl) {
+    return `${process.env.NEXT_PUBLIC_CDN_URL}/${thumbnailUrl.replace(/^\//, '')}`;
+  }
   return b.cover_photo_url ?? '';
 }
 
