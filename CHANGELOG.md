@@ -1,3 +1,12 @@
+# [1.9.0](https://github.com/mujan5427/save-it-frontend/compare/v1.8.3...v1.9.0) (2026-03-01)
+
+
+### Features
+
+* **bookmark:** add disabled state to BookmarkRowActions component ([3d23869](https://github.com/mujan5427/save-it-frontend/commit/3d238690194d90d583e12ee1bc5ba6897fa8d518))
+* **bookmark:** add EditBookmarkModal component for editing bookmarks ([f9ce3e4](https://github.com/mujan5427/save-it-frontend/commit/f9ce3e48dc8044ffc97816ca75aa326455678ad0))
+* **bookmark:** implement BookmarkRowActions and CategoryPickerModal components ([2e03b08](https://github.com/mujan5427/save-it-frontend/commit/2e03b08c608c95125d123cac1238171a43274b3c))
+
 ## [1.8.3](https://github.com/mujan5427/save-it-frontend/compare/v1.8.2...v1.8.3) (2026-03-01)
 
 ## [1.8.2](https://github.com/mujan5427/save-it-frontend/compare/v1.8.1...v1.8.2) (2026-03-01)
