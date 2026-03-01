@@ -4,14 +4,16 @@ import type { Bookmark } from '@/types/bookmark';
 
 function bookmarkImageSrc(b: Bookmark): string {
   const thumbnailUrl = b.thumbnail_url?.trim() ?? '';
+  const coverPhotoUrl = b.custom_cover_photo_url?.trim();
+  const customCoverPhotoUrl = coverPhotoUrl;
+  if (customCoverPhotoUrl) {
+    return `https://cdn.vvee.it/${customCoverPhotoUrl}`;
+  }
 
   if (thumbnailUrl) {
     return `https://cdn.vvee.it/${thumbnailUrl}`;
   }
-  const customCoverPhotoUrl = b.custom_cover_photo_url?.trim() ?? '';
-  if (customCoverPhotoUrl) {
-    return customCoverPhotoUrl;
-  }
+
   return b.cover_photo_url ?? '';
 }
 
