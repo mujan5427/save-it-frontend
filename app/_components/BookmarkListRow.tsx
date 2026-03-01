@@ -2,14 +2,16 @@
 
 import type { Bookmark } from '@/types/bookmark';
 
-const cdnBase = (typeof process !== 'undefined' && process.env?.NEXT_PUBLIC_CDN_URL)
-  ? String(process.env.NEXT_PUBLIC_CDN_URL).replace(/\/$/, '')
-  : '';
-
 function bookmarkImageSrc(b: Bookmark): string {
-  if (b.custom_cover_photo_url?.trim()) return b.custom_cover_photo_url.trim();
-  const isThreads = b.url?.includes('threads.com') ?? false;
-  if (isThreads && b.thumbnail_url && cdnBase) return `${cdnBase}/${b.thumbnail_url}`;
+  const thumbnailUrl = b.thumbnail_url?.trim() ?? '';
+
+  if (thumbnailUrl) {
+    return `https://cdn.vvee.it/${thumbnailUrl}`;
+  }
+  const customCoverPhotoUrl = b.custom_cover_photo_url?.trim() ?? '';
+  if (customCoverPhotoUrl) {
+    return customCoverPhotoUrl;
+  }
   return b.cover_photo_url ?? '';
 }
 
@@ -60,18 +62,14 @@ export function BookmarkListRow({
       </div>
       <div className="relative h-24 w-40 shrink-0 overflow-hidden rounded-lg bg-zinc-100 dark:bg-zinc-900">
         {imageSrc ? (
-          <img
-            src={imageSrc}
-            alt=""
-            className="h-full w-full object-cover"
-          />
+          <img src={imageSrc} alt="" className="h-full w-full object-cover" />
         ) : (
           <div className="flex h-full w-full items-center justify-center text-2xl text-zinc-400 dark:text-zinc-500">
             🔗
           </div>
         )}
         {publisher ? (
-          <span className="absolute bottom-1 left-1 rounded bg-black/70 px-1.5 py-0.5 text-[10px] text-white">
+          <span className="absolute right-1 top-1 rounded bg-black/70 px-1.5 py-0.5 text-[10px] text-white">
             {publisher}
           </span>
         ) : null}
@@ -87,7 +85,10 @@ export function BookmarkListRow({
   const rowContent = (
     <div className="flex min-w-0 items-center gap-3 rounded-xl border border-zinc-200 bg-white p-3 transition hover:border-zinc-300 dark:border-white/10 dark:bg-white/5 dark:hover:border-white/20">
       {selectMode && onSelectChange ? (
-        <label className="flex shrink-0 cursor-pointer items-center" onClick={(e) => e.stopPropagation()}>
+        <label
+          className="flex shrink-0 cursor-pointer items-center"
+          onClick={(e) => e.stopPropagation()}
+        >
           <input
             type="checkbox"
             checked={!!selected}
@@ -111,7 +112,10 @@ export function BookmarkListRow({
         </div>
       )}
       {renderActions ? (
-        <div className="flex shrink-0 items-center" onClick={(e) => e.stopPropagation()}>
+        <div
+          className="flex shrink-0 items-center"
+          onClick={(e) => e.stopPropagation()}
+        >
           {renderActions(b)}
         </div>
       ) : null}
