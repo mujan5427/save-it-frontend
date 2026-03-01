@@ -1,3 +1,11 @@
+# [1.12.0](https://github.com/mujan5427/save-it-frontend/compare/v1.11.0...v1.12.0) (2026-03-01)
+
+
+### Features
+
+* **bookmark:** refactor category bookmarks fetching and update UI ([db1c0da](https://github.com/mujan5427/save-it-frontend/commit/db1c0da7224b92bb5ac832eda7ad6a6a3084bd98))
+* **i18n:** implement internationalization support with language selection ([e8a2ad6](https://github.com/mujan5427/save-it-frontend/commit/e8a2ad621cfbd05732b41e7325c13853166af9f4))
+
 # [1.11.0](https://github.com/mujan5427/save-it-frontend/compare/v1.10.0...v1.11.0) (2026-03-01)
 
 
