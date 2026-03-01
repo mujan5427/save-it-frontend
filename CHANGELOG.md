@@ -1,3 +1,10 @@
+## [1.8.1](https://github.com/mujan5427/save-it-frontend/compare/v1.8.0...v1.8.1) (2026-03-01)
+
+
+### Bug Fixes
+
+* **bookmark:** update bookmark image source logic and improve layout ([b648404](https://github.com/mujan5427/save-it-frontend/commit/b648404c96cf1feffbb5447975f0eebe0406ad1b))
+
 # [1.8.0](https://github.com/mujan5427/save-it-frontend/compare/v1.7.0...v1.8.0) (2026-03-01)
 
 
