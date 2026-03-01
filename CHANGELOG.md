@@ -1,3 +1,10 @@
+# [1.8.0](https://github.com/mujan5427/save-it-frontend/compare/v1.7.0...v1.8.0) (2026-03-01)
+
+
+### Features
+
+* **bookmark:** enhance bookmarks management with categories and new bookmark list component ([9ba3566](https://github.com/mujan5427/save-it-frontend/commit/9ba3566d7798d636319d52694da3cf899bddd2d2))
+
 # [1.7.0](https://github.com/mujan5427/save-it-frontend/compare/v1.6.0...v1.7.0) (2026-02-23)
 
 
