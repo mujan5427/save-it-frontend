@@ -8,8 +8,23 @@ import type { Bookmark } from '@/types/bookmark';
 import { useEffect, useState, useCallback, useMemo, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { Sheet } from 'react-modal-sheet';
 import { BookmarkListRow } from '../../_components/BookmarkListRow';
 import { BookmarkRowActions } from '../../_components/BookmarkRowActions';
+
+const DESKTOP_BREAKPOINT_PX = 1024;
+
+function useIsDesktop() {
+  const [isDesktop, setIsDesktop] = useState(true);
+  useEffect(() => {
+    const m = window.matchMedia(`(min-width: ${DESKTOP_BREAKPOINT_PX}px)`);
+    setIsDesktop(m.matches);
+    const listener = () => setIsDesktop(m.matches);
+    m.addEventListener('change', listener);
+    return () => m.removeEventListener('change', listener);
+  }, []);
+  return isDesktop;
+}
 
 export default function CategoriesPage() {
   return (
@@ -422,6 +437,13 @@ function CategoryCard({
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
+  const isDesktop = useIsDesktop();
+
+  const closeMenu = () => setMenuOpen(false);
+  const openEdit = () => {
+    setMenuOpen(false);
+    setEditOpen(true);
+  };
 
   return (
     <div className="group relative">
@@ -481,31 +503,49 @@ function CategoryCard({
           >
             ⋮
           </button>
-          {menuOpen ? (
-            <>
-              <div
-                className="fixed inset-0 z-40"
-                aria-hidden
-                onClick={() => setMenuOpen(false)}
-              />
-              <div
-                className="absolute right-0 top-full z-50 mt-1 min-w-[100px] rounded-lg border border-zinc-200 bg-white py-1 shadow-lg dark:border-white/10 dark:bg-zinc-900"
-                role="menu"
-              >
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => {
-                    setMenuOpen(false);
-                    setEditOpen(true);
-                  }}
-                  className="w-full px-3 py-2 text-left text-sm hover:bg-zinc-100 dark:hover:bg-white/10"
+          {isDesktop ? (
+            menuOpen ? (
+              <>
+                <div
+                  className="fixed inset-0 z-40"
+                  aria-hidden
+                  onClick={closeMenu}
+                />
+                <div
+                  className="absolute right-0 top-full z-50 mt-1 min-w-[100px] rounded-lg border border-zinc-200 bg-white py-1 shadow-lg dark:border-white/10 dark:bg-zinc-900"
+                  role="menu"
                 >
-                  編輯名稱
-                </button>
-              </div>
-            </>
-          ) : null}
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={openEdit}
+                    className="w-full px-3 py-2 text-left text-sm hover:bg-zinc-100 dark:hover:bg-white/10"
+                  >
+                    編輯名稱
+                  </button>
+                </div>
+              </>
+            ) : null
+          ) : (
+            <Sheet isOpen={menuOpen} onClose={closeMenu} detent="content">
+              <Sheet.Container className="!max-h-[70vh] !rounded-t-2xl border-t border-zinc-200 bg-white dark:border-white/10 dark:bg-zinc-900">
+                <Sheet.Header className="pb-1 pt-3" />
+                <Sheet.Content className="px-0 pb-6 pt-0">
+                  <div className="border-t border-zinc-200 dark:border-white/10">
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={openEdit}
+                      className="w-full px-3 py-2 text-left text-sm hover:bg-zinc-100 dark:hover:bg-white/10"
+                    >
+                      編輯名稱
+                    </button>
+                  </div>
+                </Sheet.Content>
+              </Sheet.Container>
+              <Sheet.Backdrop onTap={closeMenu} />
+            </Sheet>
+          )}
         </div>
       ) : null}
       {editOpen ? (
