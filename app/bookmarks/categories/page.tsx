@@ -9,7 +9,7 @@ import { useEffect, useState, useCallback, useMemo, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { BookmarkListRow } from '../../_components/BookmarkListRow';
-import { EditBookmarkModal } from '../../_components/EditBookmarkModal';
+import { BookmarkRowActions } from '../../_components/BookmarkRowActions';
 
 export default function CategoriesPage() {
   return (
@@ -185,7 +185,7 @@ function CategoriesPageContent() {
                   onSelectChange={handleBookmarkSelectChange}
                   linkToUrl={!bookmarkSelectMode}
                   renderActions={(bookmark) => (
-                    <CategoryDetailRowActions
+                    <BookmarkRowActions
                       bookmark={bookmark}
                       creatorEmail={email!}
                       onEdited={reload}
@@ -655,107 +655,6 @@ function BatchDeleteCategoriesBar({
         >
           刪除
         </button>
-      </div>
-    </div>
-  );
-}
-
-function CategoryDetailRowActions({
-  bookmark,
-  creatorEmail,
-  onEdited,
-  onDeleted,
-  onCategoryChange,
-}: {
-  bookmark: Bookmark;
-  creatorEmail: string;
-  onEdited: () => void;
-  onDeleted: () => void;
-  onCategoryChange: () => void;
-}) {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [editOpen, setEditOpen] = useState(false);
-  const [categoryPickerOpen, setCategoryPickerOpen] = useState(false);
-
-  return (
-    <>
-      <div className="relative">
-        <button
-          type="button"
-          onClick={(e) => { e.preventDefault(); e.stopPropagation(); setMenuOpen((v) => !v); }}
-          className="rounded p-1 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-white/10 dark:hover:text-zinc-300"
-          aria-label="更多"
-        >
-          <span className="inline-block align-middle">⋮</span>
-        </button>
-        {menuOpen ? (
-          <>
-            <div className="fixed inset-0 z-40" aria-hidden onClick={() => setMenuOpen(false)} />
-            <div className="absolute right-0 top-full z-50 mt-1 min-w-[140px] rounded-lg border border-zinc-200 bg-white py-1 shadow-lg dark:border-white/10 dark:bg-zinc-900" role="menu">
-              <button type="button" role="menuitem" onClick={() => { setMenuOpen(false); setEditOpen(true); }} className="w-full px-3 py-2 text-left text-sm hover:bg-zinc-100 dark:hover:bg-white/10">編輯</button>
-              <button type="button" role="menuitem" onClick={() => { setMenuOpen(false); setCategoryPickerOpen(true); }} className="w-full px-3 py-2 text-left text-sm hover:bg-zinc-100 dark:hover:bg-white/10">加入分類</button>
-              <button
-                type="button"
-                role="menuitem"
-                onClick={async () => {
-                  setMenuOpen(false);
-                  if (typeof window === 'undefined') return;
-                  if (!window.confirm('確定要刪除此書籤？')) return;
-                  const { deleteBookmarks } = await import('@/utils/bookmarks');
-                  await deleteBookmarks([bookmark.id], creatorEmail);
-                  onDeleted();
-                }}
-                className="w-full px-3 py-2 text-left text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20"
-              >
-                刪除
-              </button>
-            </div>
-          </>
-        ) : null}
-      </div>
-      {editOpen ? <EditBookmarkModal bookmark={bookmark} creatorEmail={creatorEmail} onClose={() => setEditOpen(false)} onSaved={() => { setEditOpen(false); onEdited(); }} /> : null}
-      {categoryPickerOpen ? <CategoryPickerModalInCategories bookmarkId={bookmark.id} currentCategoryId={bookmark.category_id ?? null} creatorEmail={creatorEmail} onClose={() => setCategoryPickerOpen(false)} onAssigned={() => { setCategoryPickerOpen(false); onCategoryChange(); }} /> : null}
-    </>
-  );
-}
-
-function CategoryPickerModalInCategories({ bookmarkId, currentCategoryId, creatorEmail, onClose, onAssigned }: { bookmarkId: string; currentCategoryId: string | null; creatorEmail: string; onClose: () => void; onAssigned: () => void }) {
-  const [categories, setCategories] = useState<{ id: string; name: string }[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [assigning, setAssigning] = useState(false);
-  useEffect(() => {
-    import('@/utils/categories').then(({ fetchCategories }) =>
-      fetchCategories().then(setCategories).finally(() => setLoading(false))
-    );
-  }, []);
-  async function assign(categoryId: string | null) {
-    setAssigning(true);
-    try {
-      const { assignBookmarkToCategory } = await import('@/utils/bookmarks');
-      await assignBookmarkToCategory(bookmarkId, creatorEmail, categoryId);
-      onAssigned();
-    } finally {
-      setAssigning(false);
-    }
-  }
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/50" aria-hidden onClick={onClose} />
-      <div className="relative max-h-[80vh] w-full max-w-sm overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-xl dark:border-white/10 dark:bg-zinc-900">
-        <div className="border-b border-zinc-200 p-4 dark:border-white/10"><h2 className="text-lg font-semibold">加入分類</h2></div>
-        <div className="max-h-96 overflow-y-auto p-2">
-          {loading ? <p className="p-4 text-sm text-zinc-500">載入中…</p> : (
-            <>
-              <button type="button" onClick={() => assign(null)} disabled={assigning} className="w-full rounded-lg px-3 py-2 text-left text-sm hover:bg-zinc-100 dark:hover:bg-white/10 disabled:opacity-50">{currentCategoryId === null ? '✓ ' : ''}移出分類</button>
-              {categories.map((c) => (
-                <button key={c.id} type="button" onClick={() => assign(c.id)} disabled={assigning} className="w-full rounded-lg px-3 py-2 text-left text-sm hover:bg-zinc-100 dark:hover:bg-white/10 disabled:opacity-50">{currentCategoryId === c.id ? '✓ ' : ''}{c.name}</button>
-              ))}
-            </>
-          )}
-        </div>
-        <div className="border-t border-zinc-200 p-2 dark:border-white/10">
-          <button type="button" onClick={onClose} className="w-full rounded-lg border border-zinc-200 py-2 text-sm dark:border-white/10">關閉</button>
-        </div>
       </div>
     </div>
   );
