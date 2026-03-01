@@ -1,10 +1,27 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Sheet } from 'react-modal-sheet';
 import type { Bookmark } from '@/types/bookmark';
 import { deleteBookmarks } from '@/utils/bookmarks';
 import { EditBookmarkModal } from './EditBookmarkModal';
 import { CategoryPickerModal } from './CategoryPickerModal';
+
+const DESKTOP_BREAKPOINT_PX = 1024;
+
+function useIsDesktop() {
+  const [isDesktop, setIsDesktop] = useState(true);
+
+  useEffect(() => {
+    const m = window.matchMedia(`(min-width: ${DESKTOP_BREAKPOINT_PX}px)`);
+    setIsDesktop(m.matches);
+    const listener = () => setIsDesktop(m.matches);
+    m.addEventListener('change', listener);
+    return () => m.removeEventListener('change', listener);
+  }, []);
+
+  return isDesktop;
+}
 
 export interface BookmarkRowActionsProps {
   bookmark: Bookmark;
@@ -14,6 +31,45 @@ export interface BookmarkRowActionsProps {
   onCategoryChange: () => void;
   /** 為 true 時（選擇模式）不渲染此元件 */
   disabled?: boolean;
+}
+
+function ActionMenuContent({
+  onEdit,
+  onCategory,
+  onDelete,
+}: {
+  onEdit: () => void;
+  onCategory: () => void;
+  onDelete: () => void;
+}) {
+  return (
+    <>
+      <button
+        type="button"
+        role="menuitem"
+        onClick={onEdit}
+        className="w-full px-3 py-2 text-left text-sm hover:bg-zinc-100 dark:hover:bg-white/10"
+      >
+        編輯
+      </button>
+      <button
+        type="button"
+        role="menuitem"
+        onClick={onCategory}
+        className="w-full px-3 py-2 text-left text-sm hover:bg-zinc-100 dark:hover:bg-white/10"
+      >
+        加入分類
+      </button>
+      <button
+        type="button"
+        role="menuitem"
+        onClick={onDelete}
+        className="w-full px-3 py-2 text-left text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20"
+      >
+        刪除
+      </button>
+    </>
+  );
 }
 
 export function BookmarkRowActions({
@@ -27,8 +83,29 @@ export function BookmarkRowActions({
   const [menuOpen, setMenuOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
   const [categoryPickerOpen, setCategoryPickerOpen] = useState(false);
+  const isDesktop = useIsDesktop();
 
   if (disabled) return null;
+
+  const closeMenu = () => setMenuOpen(false);
+
+  const handleEdit = () => {
+    closeMenu();
+    setEditOpen(true);
+  };
+
+  const handleCategory = () => {
+    closeMenu();
+    setCategoryPickerOpen(true);
+  };
+
+  const handleDelete = async () => {
+    closeMenu();
+    if (typeof window === 'undefined') return;
+    if (!window.confirm('確定要刪除此書籤？')) return;
+    await deleteBookmarks([bookmark.id], creatorEmail);
+    onDeleted();
+  };
 
   return (
     <>
@@ -45,57 +122,46 @@ export function BookmarkRowActions({
         >
           <span className="inline-block align-middle">⋮</span>
         </button>
-        {menuOpen ? (
-          <>
-            <div
-              className="fixed inset-0 z-40"
-              aria-hidden
-              onClick={() => setMenuOpen(false)}
-            />
-            <div
-              className="absolute right-0 top-full z-50 mt-1 min-w-[140px] rounded-lg border border-zinc-200 bg-white py-1 shadow-lg dark:border-white/10 dark:bg-zinc-900"
-              role="menu"
-            >
-              <button
-                type="button"
-                role="menuitem"
-                onClick={() => {
-                  setMenuOpen(false);
-                  setEditOpen(true);
-                }}
-                className="w-full px-3 py-2 text-left text-sm hover:bg-zinc-100 dark:hover:bg-white/10"
+
+        {isDesktop ? (
+          menuOpen ? (
+            <>
+              <div
+                className="fixed inset-0 z-40"
+                aria-hidden
+                onClick={closeMenu}
+              />
+              <div
+                className="absolute right-0 top-full z-50 mt-1 min-w-[140px] rounded-lg border border-zinc-200 bg-white py-1 shadow-lg dark:border-white/10 dark:bg-zinc-900"
+                role="menu"
               >
-                編輯
-              </button>
-              <button
-                type="button"
-                role="menuitem"
-                onClick={() => {
-                  setMenuOpen(false);
-                  setCategoryPickerOpen(true);
-                }}
-                className="w-full px-3 py-2 text-left text-sm hover:bg-zinc-100 dark:hover:bg-white/10"
-              >
-                加入分類
-              </button>
-              <button
-                type="button"
-                role="menuitem"
-                onClick={async () => {
-                  setMenuOpen(false);
-                  if (typeof window === 'undefined') return;
-                  if (!window.confirm('確定要刪除此書籤？')) return;
-                  await deleteBookmarks([bookmark.id], creatorEmail);
-                  onDeleted();
-                }}
-                className="w-full px-3 py-2 text-left text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20"
-              >
-                刪除
-              </button>
-            </div>
-          </>
-        ) : null}
+                <ActionMenuContent
+                  onEdit={handleEdit}
+                  onCategory={handleCategory}
+                  onDelete={handleDelete}
+                />
+              </div>
+            </>
+          ) : null
+        ) : (
+          <Sheet isOpen={menuOpen} onClose={closeMenu} detent="content">
+            <Sheet.Container className="!max-h-[70vh] !rounded-t-2xl border-t border-zinc-200 bg-white dark:border-white/10 dark:bg-zinc-900">
+              <Sheet.Header className="pb-1 pt-3" />
+              <Sheet.Content className="px-0 pb-6 pt-0">
+                <div className="border-t border-zinc-200 dark:border-white/10">
+                  <ActionMenuContent
+                    onEdit={handleEdit}
+                    onCategory={handleCategory}
+                    onDelete={handleDelete}
+                  />
+                </div>
+              </Sheet.Content>
+            </Sheet.Container>
+            <Sheet.Backdrop onTap={closeMenu} />
+          </Sheet>
+        )}
       </div>
+
       {editOpen ? (
         <EditBookmarkModal
           bookmark={bookmark}
