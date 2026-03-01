@@ -2,7 +2,7 @@
 
 import { useAuth } from '../../providers';
 import { fetchCategories, createCategory, updateCategory, deleteCategories } from '@/utils/categories';
-import { fetchBookmarks } from '@/utils/bookmarks';
+import { fetchBookmarksByCategory } from '@/utils/bookmarks';
 import type { Category } from '@/types/bookmark';
 import type { Bookmark } from '@/types/bookmark';
 import { useEffect, useState, useCallback, useMemo, Suspense } from 'react';
@@ -34,18 +34,6 @@ export default function CategoriesPage() {
   );
 }
 
-function categoryCoverImage(categoryId: string, bookmarks: Bookmark[]): string | null {
-  const b = bookmarks.find((x) => x.category_id === categoryId);
-  if (!b) return null;
-  if (b.custom_cover_photo_url?.trim()) return b.custom_cover_photo_url.trim();
-  const cdnBase = (typeof process !== 'undefined' && process.env?.NEXT_PUBLIC_CDN_URL)
-    ? String(process.env.NEXT_PUBLIC_CDN_URL).replace(/\/$/, '')
-    : '';
-  const isThreads = b.url?.includes('threads.com') ?? false;
-  if (isThreads && b.thumbnail_url && cdnBase) return `${cdnBase}/${b.thumbnail_url}`;
-  return b.cover_photo_url ?? null;
-}
-
 function CategoriesPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -63,13 +51,19 @@ function CategoriesPageContent() {
   const reload = useCallback(() => {
     if (!email) return;
     setLoading(true);
-    Promise.all([fetchCategories(), fetchBookmarks(email)])
-      .then(([cats, bms]) => {
-        setCategories(cats);
-        setBookmarks(bms);
-      })
-      .finally(() => setLoading(false));
-  }, [email]);
+    if (categoryId) {
+      fetchBookmarksByCategory(categoryId, email)
+        .then((bms) => setBookmarks(bms))
+        .finally(() => setLoading(false));
+    } else {
+      fetchCategories()
+        .then((cats) => {
+          setCategories(cats);
+          setBookmarks([]);
+        })
+        .finally(() => setLoading(false));
+    }
+  }, [email, categoryId]);
 
   useEffect(() => {
     if (authLoading) return;
@@ -85,8 +79,11 @@ function CategoriesPageContent() {
     [categoryId, bookmarks]
   );
   const categoryName = useMemo(
-    () => (categoryId ? categories.find((c) => c.id === categoryId)?.name ?? '分類' : ''),
-    [categoryId, categories]
+    () =>
+      categoryId
+        ? (bookmarks[0]?.category_name ?? categories.find((c) => c.id === categoryId)?.name ?? '分類')
+        : '',
+    [categoryId, bookmarks, categories]
   );
 
   const handleSelectChange = useCallback((id: string, selected: boolean) => {
@@ -295,7 +292,6 @@ function CategoriesPageContent() {
             <li key={c.id}>
               <CategoryCard
                 category={c}
-                coverImage={categoryCoverImage(c.id, bookmarks)}
                 selectMode={selectMode}
                 selected={selectedIds.has(c.id)}
                 onSelectChange={handleSelectChange}
@@ -422,14 +418,12 @@ function CreateCategoryModal({
 
 function CategoryCard({
   category,
-  coverImage,
   selectMode,
   selected,
   onSelectChange,
   onUpdated,
 }: {
   category: Category;
-  coverImage: string | null;
   selectMode: boolean;
   selected: boolean;
   onSelectChange: (id: string, selected: boolean) => void;
@@ -456,28 +450,10 @@ function CategoryCard({
           }
         }}
       >
-        <div
-          className="relative aspect-square w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 shadow-sm transition hover:border-zinc-300 dark:border-white/10 dark:bg-zinc-800 dark:hover:border-white/20"
-          style={
-            coverImage
-              ? { backgroundImage: `url(${coverImage})`, backgroundSize: 'cover', backgroundPosition: 'center' }
-              : undefined
-          }
-        >
-          {coverImage ? (
-            <div className="absolute inset-0 bg-black/40" />
-          ) : null}
-          <div className="absolute inset-0 flex items-center justify-center p-2">
-            <span
-              className={
-                coverImage
-                  ? 'text-center text-sm font-medium text-white drop-shadow-md'
-                  : 'text-center text-sm font-medium text-zinc-900 dark:text-zinc-100'
-              }
-            >
-              {category.name}
-            </span>
-          </div>
+        <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 p-2 shadow-sm transition hover:border-zinc-300 dark:border-white/10 dark:bg-zinc-800 dark:hover:border-white/20">
+          <span className="text-center text-sm font-medium text-zinc-900 dark:text-zinc-100">
+            {category.name}
+          </span>
         </div>
       </Link>
       {selectMode ? (

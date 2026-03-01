@@ -13,6 +13,22 @@ export async function fetchBookmarks(
   return [];
 }
 
+/** 取得指定分類中的書籤列表，回傳結構同 fetchBookmarks。 */
+export async function fetchBookmarksByCategory(
+  categoryId: string,
+  creatorEmail: string,
+): Promise<Bookmark[]> {
+  const email = encodeURIComponent(creatorEmail);
+  const url = apiUrl(
+    `/bookmarks/categories/${encodeURIComponent(categoryId)}/bookmarks?creator_email=${email}`,
+  );
+  const res = await fetch(url);
+  if (res.status === 404) return [];
+  const json = (await res.json()) as BookmarksResponse;
+  if (json.status === 'success' && Array.isArray(json.data)) return json.data;
+  return [];
+}
+
 export async function updateBookmarkCustom(
   id: string,
   creatorEmail: string,
