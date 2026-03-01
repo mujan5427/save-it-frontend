@@ -168,6 +168,7 @@ export default function BookmarksPage() {
                     onEdited={reload}
                     onDeleted={reload}
                     onCategoryChange={reload}
+                    disabled={selectMode}
                   />
                 )}
               />

@@ -12,6 +12,8 @@ export interface BookmarkRowActionsProps {
   onEdited: () => void;
   onDeleted: () => void;
   onCategoryChange: () => void;
+  /** 為 true 時（選擇模式）不渲染此元件 */
+  disabled?: boolean;
 }
 
 export function BookmarkRowActions({
@@ -20,10 +22,13 @@ export function BookmarkRowActions({
   onEdited,
   onDeleted,
   onCategoryChange,
+  disabled = false,
 }: BookmarkRowActionsProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
   const [categoryPickerOpen, setCategoryPickerOpen] = useState(false);
+
+  if (disabled) return null;
 
   return (
     <>

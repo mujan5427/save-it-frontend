@@ -191,6 +191,7 @@ function CategoriesPageContent() {
                       onEdited={reload}
                       onDeleted={reload}
                       onCategoryChange={reload}
+                      disabled={bookmarkSelectMode}
                     />
                   )}
                 />
