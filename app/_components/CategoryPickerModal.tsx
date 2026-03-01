@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { fetchCategories } from '@/utils/categories';
 import { assignBookmarkToCategory } from '@/utils/bookmarks';
+import { useTranslations } from '../[lang]/I18nProvider';
 
 export interface CategoryPickerModalProps {
   bookmarkId: string;
@@ -19,6 +20,7 @@ export function CategoryPickerModal({
   onClose,
   onAssigned,
 }: CategoryPickerModalProps) {
+  const { t } = useTranslations();
   const [categories, setCategories] = useState<{ id: string; name: string }[]>(
     [],
   );
@@ -50,11 +52,11 @@ export function CategoryPickerModal({
       />
       <div className="relative max-h-[80vh] w-full max-w-sm overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-xl dark:border-white/10 dark:bg-zinc-900">
         <div className="border-b border-zinc-200 p-4 dark:border-white/10">
-          <h2 className="text-lg font-semibold">加入分類</h2>
+          <h2 className="text-lg font-semibold">{t('categoryPicker.title')}</h2>
         </div>
         <div className="max-h-96 overflow-y-auto p-2">
           {loading ? (
-            <p className="p-4 text-sm text-zinc-500">載入中…</p>
+            <p className="p-4 text-sm text-zinc-500">{t('categoryPicker.loading')}</p>
           ) : (
             <>
               <button
@@ -63,7 +65,7 @@ export function CategoryPickerModal({
                 disabled={assigning}
                 className="w-full rounded-lg px-3 py-2 text-left text-sm hover:bg-zinc-100 dark:hover:bg-white/10 disabled:opacity-50"
               >
-                {currentCategoryId === null ? '✓ ' : ''}移出分類
+                {currentCategoryId === null ? '✓ ' : ''}{t('categoryPicker.removeCategory')}
               </button>
               {categories.map((c) => (
                 <button
@@ -86,7 +88,7 @@ export function CategoryPickerModal({
             onClick={onClose}
             className="w-full rounded-lg border border-zinc-200 py-2 text-sm dark:border-white/10"
           >
-            關閉
+            {t('categoryPicker.close')}
           </button>
         </div>
       </div>

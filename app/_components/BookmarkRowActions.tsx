@@ -6,6 +6,7 @@ import type { Bookmark } from '@/types/bookmark';
 import { deleteBookmarks } from '@/utils/bookmarks';
 import { EditBookmarkModal } from './EditBookmarkModal';
 import { CategoryPickerModal } from './CategoryPickerModal';
+import { useTranslations } from '../[lang]/I18nProvider';
 
 const DESKTOP_BREAKPOINT_PX = 1024;
 
@@ -42,6 +43,7 @@ function ActionMenuContent({
   onCategory: () => void;
   onDelete: () => void;
 }) {
+  const { t } = useTranslations();
   return (
     <>
       <button
@@ -50,7 +52,7 @@ function ActionMenuContent({
         onClick={onEdit}
         className="w-full px-3 py-2 text-left text-sm hover:bg-zinc-100 dark:hover:bg-white/10"
       >
-        編輯
+        {t('bookmarkRow.edit')}
       </button>
       <button
         type="button"
@@ -58,7 +60,7 @@ function ActionMenuContent({
         onClick={onCategory}
         className="w-full px-3 py-2 text-left text-sm hover:bg-zinc-100 dark:hover:bg-white/10"
       >
-        加入分類
+        {t('bookmarkRow.addToCategory')}
       </button>
       <button
         type="button"
@@ -66,7 +68,7 @@ function ActionMenuContent({
         onClick={onDelete}
         className="w-full px-3 py-2 text-left text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20"
       >
-        刪除
+        {t('bookmarkRow.delete')}
       </button>
     </>
   );
@@ -99,10 +101,11 @@ export function BookmarkRowActions({
     setCategoryPickerOpen(true);
   };
 
+  const { t } = useTranslations();
   const handleDelete = async () => {
     closeMenu();
     if (typeof window === 'undefined') return;
-    if (!window.confirm('確定要刪除此書籤？')) return;
+    if (!window.confirm(t('bookmarkRow.confirmDeleteBookmark'))) return;
     await deleteBookmarks([bookmark.id], creatorEmail);
     onDeleted();
   };
@@ -118,7 +121,7 @@ export function BookmarkRowActions({
             setMenuOpen((v) => !v);
           }}
           className="rounded p-1 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-white/10 dark:hover:text-zinc-300"
-          aria-label="更多"
+          aria-label={t('common.more')}
         >
           <span className="inline-block align-middle">⋮</span>
         </button>

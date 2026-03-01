@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import type { Bookmark } from '@/types/bookmark';
 import { updateBookmarkCustom, uploadImage } from '@/utils/bookmarks';
+import { useTranslations } from '../[lang]/I18nProvider';
 
 const cdnBase = (process.env.NEXT_PUBLIC_CDN_URL ?? '').replace(/\/$/, '');
 
@@ -35,6 +36,7 @@ export function EditBookmarkModal({
   onClose,
   onSaved,
 }: EditBookmarkModalProps) {
+  const { t } = useTranslations();
   const [customTitle, setCustomTitle] = useState(
     bookmark.custom_title ?? bookmark.title ?? '',
   );
@@ -73,7 +75,7 @@ export function EditBookmarkModal({
       });
       onSaved();
     } catch (err) {
-      setError(err instanceof Error ? err.message : '儲存失敗');
+      setError(err instanceof Error ? err.message : t('editBookmark.saveFailed'));
     } finally {
       setSaving(false);
     }
@@ -87,23 +89,23 @@ export function EditBookmarkModal({
         onClick={onClose}
       />
       <div className="relative w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-6 shadow-xl dark:border-white/10 dark:bg-zinc-900">
-        <h2 className="mb-4 text-lg font-semibold">編輯書籤</h2>
+        <h2 className="mb-4 text-lg font-semibold">{t('editBookmark.title')}</h2>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="mb-1 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
-              標題
+              {t('editBookmark.titleLabel')}
             </label>
             <input
               type="text"
               value={customTitle}
               onChange={(e) => setCustomTitle(e.target.value)}
               className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm dark:border-white/10 dark:bg-zinc-800 dark:text-zinc-100"
-              placeholder="自訂標題"
+              placeholder={t('editBookmark.customTitlePlaceholder')}
             />
           </div>
           <div>
             <label className="mb-1 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
-              圖片
+              {t('editBookmark.imageLabel')}
             </label>
             <input
               type="file"
@@ -126,7 +128,7 @@ export function EditBookmarkModal({
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center text-zinc-400">
-                  預覽
+                  {t('editBookmark.preview')}
                 </div>
               )}
             </div>
@@ -140,14 +142,14 @@ export function EditBookmarkModal({
               disabled={saving}
               className="rounded-lg bg-zinc-900 px-4 py-2 text-sm text-white hover:bg-zinc-800 disabled:opacity-50 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
             >
-              {saving ? '儲存中…' : '儲存'}
+              {saving ? t('editBookmark.saving') : t('common.save')}
             </button>
             <button
               type="button"
               onClick={onClose}
               className="rounded-lg border border-zinc-200 px-4 py-2 text-sm dark:border-white/10"
             >
-              取消
+              {t('common.cancel')}
             </button>
           </div>
         </form>
