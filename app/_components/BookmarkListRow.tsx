@@ -7,11 +7,11 @@ function bookmarkImageSrc(b: Bookmark): string {
   const coverPhotoUrl = b.custom_cover_photo_url?.trim();
   const customCoverPhotoUrl = coverPhotoUrl;
   if (customCoverPhotoUrl) {
-    return `https://cdn.vvee.it/${customCoverPhotoUrl}`;
+    return `${process.env.NEXT_PUBLIC_CDN_URL}/${customCoverPhotoUrl}`;
   }
 
   if (thumbnailUrl) {
-    return `https://cdn.vvee.it/${thumbnailUrl}`;
+    return `${process.env.NEXT_PUBLIC_CDN_URL}/${thumbnailUrl}`;
   }
 
   return b.cover_photo_url ?? '';

@@ -137,7 +137,10 @@ export default function BookmarksPage() {
       ) : loading ? (
         <ul className="flex flex-col gap-3">
           {[1, 2, 3].map((i) => (
-            <li key={i} className="flex items-center gap-3 rounded-xl border border-zinc-200 bg-white p-3 dark:border-white/10 dark:bg-white/5">
+            <li
+              key={i}
+              className="flex items-center gap-3 rounded-xl border border-zinc-200 bg-white p-3 dark:border-white/10 dark:bg-white/5"
+            >
               <div className="h-4 w-4 shrink-0 animate-pulse rounded bg-zinc-200 dark:bg-zinc-700" />
               <div className="min-w-0 flex-1 space-y-2">
                 <div className="h-4 w-3/4 animate-pulse rounded bg-zinc-200 dark:bg-zinc-700" />
@@ -383,7 +386,9 @@ function EditBookmarkModal({
   onClose: () => void;
   onSaved: () => void;
 }) {
-  const [customTitle, setCustomTitle] = useState(bookmark.custom_title ?? bookmark.title ?? '');
+  const [customTitle, setCustomTitle] = useState(
+    bookmark.custom_title ?? bookmark.title ?? '',
+  );
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -393,6 +398,7 @@ function EditBookmarkModal({
 
   function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
+
     if (file) {
       setImageFile(file);
       const url = URL.createObjectURL(file);
@@ -408,8 +414,10 @@ function EditBookmarkModal({
     setError(null);
     setSaving(true);
     try {
-      const { updateBookmarkCustom, uploadImage } = await import('@/utils/bookmarks');
-      let custom_cover_photo_url: string | null = bookmark.custom_cover_photo_url ?? null;
+      const { updateBookmarkCustom, uploadImage } =
+        await import('@/utils/bookmarks');
+      let custom_cover_photo_url: string | null =
+        bookmark.custom_cover_photo_url ?? null;
       if (imageFile) {
         const url = await uploadImage(imageFile, creatorEmail);
         custom_cover_photo_url = url;
@@ -428,7 +436,11 @@ function EditBookmarkModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/50" aria-hidden onClick={onClose} />
+      <div
+        className="absolute inset-0 bg-black/50"
+        aria-hidden
+        onClick={onClose}
+      />
       <div className="relative w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-6 shadow-xl dark:border-white/10 dark:bg-zinc-900">
         <h2 className="mb-4 text-lg font-semibold">編輯書籤</h2>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -456,11 +468,21 @@ function EditBookmarkModal({
             />
             <div className="mt-2 aspect-video w-32 overflow-hidden rounded-lg bg-zinc-100 dark:bg-zinc-800">
               {imagePreview ? (
-                <img src={imagePreview} alt="" className="h-full w-full object-cover" />
+                <img
+                  src={imagePreview}
+                  alt=""
+                  className="h-full w-full object-cover"
+                />
               ) : currentImage ? (
-                <img src={currentImage} alt="" className="h-full w-full object-cover" />
+                <img
+                  src={currentImage}
+                  alt=""
+                  className="h-full w-full object-cover"
+                />
               ) : (
-                <div className="flex h-full w-full items-center justify-center text-zinc-400">預覽</div>
+                <div className="flex h-full w-full items-center justify-center text-zinc-400">
+                  預覽
+                </div>
               )}
             </div>
           </div>
@@ -491,11 +513,13 @@ function EditBookmarkModal({
 
 function bookmarkImageSrc(b: Bookmark): string {
   if (b.custom_cover_photo_url?.trim()) return b.custom_cover_photo_url.trim();
-  const cdnBase = (typeof process !== 'undefined' && process.env?.NEXT_PUBLIC_CDN_URL)
-    ? String(process.env.NEXT_PUBLIC_CDN_URL).replace(/\/$/, '')
-    : '';
+  const cdnBase =
+    typeof process !== 'undefined' && process.env?.NEXT_PUBLIC_CDN_URL
+      ? String(process.env.NEXT_PUBLIC_CDN_URL).replace(/\/$/, '')
+      : '';
   const isThreads = b.url?.includes('threads.com') ?? false;
-  if (isThreads && b.thumbnail_url && cdnBase) return `${cdnBase}/${b.thumbnail_url}`;
+  if (isThreads && b.thumbnail_url && cdnBase)
+    return `${cdnBase}/${b.thumbnail_url}`;
   return b.cover_photo_url ?? '';
 }
 
@@ -512,13 +536,17 @@ function CategoryPickerModal({
   onClose: () => void;
   onAssigned: () => void;
 }) {
-  const [categories, setCategories] = useState<{ id: string; name: string }[]>([]);
+  const [categories, setCategories] = useState<{ id: string; name: string }[]>(
+    [],
+  );
   const [loading, setLoading] = useState(true);
   const [assigning, setAssigning] = useState(false);
 
   useEffect(() => {
     import('@/utils/categories').then(({ fetchCategories }) =>
-      fetchCategories().then(setCategories).finally(() => setLoading(false))
+      fetchCategories()
+        .then(setCategories)
+        .finally(() => setLoading(false)),
     );
   }, []);
 
@@ -535,7 +563,11 @@ function CategoryPickerModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/50" aria-hidden onClick={onClose} />
+      <div
+        className="absolute inset-0 bg-black/50"
+        aria-hidden
+        onClick={onClose}
+      />
       <div className="relative max-h-[80vh] w-full max-w-sm overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-xl dark:border-white/10 dark:bg-zinc-900">
         <div className="border-b border-zinc-200 p-4 dark:border-white/10">
           <h2 className="text-lg font-semibold">加入分類</h2>
@@ -561,7 +593,8 @@ function CategoryPickerModal({
                   disabled={assigning}
                   className="w-full rounded-lg px-3 py-2 text-left text-sm hover:bg-zinc-100 dark:hover:bg-white/10 disabled:opacity-50"
                 >
-                  {currentCategoryId === c.id ? '✓ ' : ''}{c.name}
+                  {currentCategoryId === c.id ? '✓ ' : ''}
+                  {c.name}
                 </button>
               ))}
             </>
