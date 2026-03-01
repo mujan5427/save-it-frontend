@@ -9,6 +9,7 @@ import { useEffect, useState, useCallback, useMemo, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { BookmarkListRow } from '../../_components/BookmarkListRow';
+import { EditBookmarkModal } from '../../_components/EditBookmarkModal';
 
 export default function CategoriesPage() {
   return (
@@ -427,7 +428,7 @@ function CategoryCard({
         href={`/bookmarks/categories?category=${category.id}`}
         className="block"
         onClick={(e) => {
-          if (selectMode || (e.target as HTMLElement).closest('button, input')) {
+          if (selectMode || (e.target as HTMLElement).closest('button, input, label')) {
             e.preventDefault();
           }
         }}
@@ -457,15 +458,12 @@ function CategoryCard({
         </div>
       </Link>
       {selectMode ? (
-        <label
-          className="absolute left-2 top-2 cursor-pointer rounded bg-white/90 p-1 dark:bg-black/60"
-          onClick={(e) => e.preventDefault()}
-        >
+        <label className="absolute left-2 top-2 flex cursor-pointer items-center rounded bg-white/90 p-1 dark:bg-black/60">
           <input
             type="checkbox"
             checked={selected}
             onChange={(e) => onSelectChange(category.id, e.target.checked)}
-            className="h-4 w-4 rounded border-zinc-300 text-zinc-900 focus:ring-zinc-500 dark:border-zinc-600 dark:bg-zinc-800"
+            className="h-4 w-4 shrink-0 rounded border-zinc-300 text-zinc-900 accent-zinc-900 focus:ring-zinc-500 dark:border-zinc-600 dark:bg-zinc-700 dark:text-white dark:accent-zinc-100"
           />
         </label>
       ) : null}
@@ -715,70 +713,9 @@ function CategoryDetailRowActions({
           </>
         ) : null}
       </div>
-      {editOpen ? <EditBookmarkModalInCategories bookmark={bookmark} creatorEmail={creatorEmail} onClose={() => setEditOpen(false)} onSaved={() => { setEditOpen(false); onEdited(); }} /> : null}
+      {editOpen ? <EditBookmarkModal bookmark={bookmark} creatorEmail={creatorEmail} onClose={() => setEditOpen(false)} onSaved={() => { setEditOpen(false); onEdited(); }} /> : null}
       {categoryPickerOpen ? <CategoryPickerModalInCategories bookmarkId={bookmark.id} currentCategoryId={bookmark.category_id ?? null} creatorEmail={creatorEmail} onClose={() => setCategoryPickerOpen(false)} onAssigned={() => { setCategoryPickerOpen(false); onCategoryChange(); }} /> : null}
     </>
-  );
-}
-
-function bookmarkImageSrcForModal(b: Bookmark): string {
-  if (b.custom_cover_photo_url?.trim()) return b.custom_cover_photo_url.trim();
-  const cdnBase = (typeof process !== 'undefined' && process.env?.NEXT_PUBLIC_CDN_URL) ? String(process.env.NEXT_PUBLIC_CDN_URL).replace(/\/$/, '') : '';
-  const isThreads = b.url?.includes('threads.com') ?? false;
-  if (isThreads && b.thumbnail_url && cdnBase) return `${cdnBase}/${b.thumbnail_url}`;
-  return b.cover_photo_url ?? '';
-}
-
-function EditBookmarkModalInCategories({ bookmark, creatorEmail, onClose, onSaved }: { bookmark: Bookmark; creatorEmail: string; onClose: () => void; onSaved: () => void }) {
-  const [customTitle, setCustomTitle] = useState(bookmark.custom_title ?? bookmark.title ?? '');
-  const [imageFile, setImageFile] = useState<File | null>(null);
-  const [imagePreview, setImagePreview] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const currentImage = bookmarkImageSrcForModal(bookmark);
-
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setError(null);
-    setSaving(true);
-    try {
-      const { updateBookmarkCustom, uploadImage } = await import('@/utils/bookmarks');
-      let custom_cover_photo_url: string | null = bookmark.custom_cover_photo_url ?? null;
-      if (imageFile) custom_cover_photo_url = await uploadImage(imageFile, creatorEmail);
-      await updateBookmarkCustom(bookmark.id, creatorEmail, { custom_title: customTitle.trim() || null, custom_cover_photo_url });
-      onSaved();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : '儲存失敗');
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/50" aria-hidden onClick={onClose} />
-      <div className="relative w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-6 shadow-xl dark:border-white/10 dark:bg-zinc-900">
-        <h2 className="mb-4 text-lg font-semibold">編輯書籤</h2>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="mb-1 block text-sm font-medium text-zinc-700 dark:text-zinc-300">標題</label>
-            <input type="text" value={customTitle} onChange={(e) => setCustomTitle(e.target.value)} className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm dark:border-white/10 dark:bg-zinc-800 dark:text-zinc-100" placeholder="自訂標題" />
-          </div>
-          <div>
-            <label className="mb-1 block text-sm font-medium text-zinc-700 dark:text-zinc-300">圖片</label>
-            <input type="file" accept="image/*" onChange={(e) => { const f = e.target.files?.[0]; if (f) { setImageFile(f); setImagePreview(URL.createObjectURL(f)); } else { setImageFile(null); setImagePreview(null); } }} className="w-full text-sm text-zinc-600 dark:text-zinc-400" />
-            <div className="mt-2 aspect-video w-32 overflow-hidden rounded-lg bg-zinc-100 dark:bg-zinc-800">
-              {imagePreview ? <img src={imagePreview} alt="" className="h-full w-full object-cover" /> : currentImage ? <img src={currentImage} alt="" className="h-full w-full object-cover" /> : <div className="flex h-full w-full items-center justify-center text-zinc-400">預覽</div>}
-            </div>
-          </div>
-          {error ? <p className="text-sm text-red-600 dark:text-red-400">{error}</p> : null}
-          <div className="flex gap-2">
-            <button type="submit" disabled={saving} className="rounded-lg bg-zinc-900 px-4 py-2 text-sm text-white hover:bg-zinc-800 disabled:opacity-50 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200">{saving ? '儲存中…' : '儲存'}</button>
-            <button type="button" onClick={onClose} className="rounded-lg border border-zinc-200 px-4 py-2 text-sm dark:border-white/10">取消</button>
-          </div>
-        </form>
-      </div>
-    </div>
   );
 }
 
