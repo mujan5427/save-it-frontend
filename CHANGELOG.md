@@ -1,3 +1,11 @@
+# [1.11.0](https://github.com/mujan5427/save-it-frontend/compare/v1.10.0...v1.11.0) (2026-03-01)
+
+
+### Features
+
+* **bookmark:** enhance BookmarkRowActions with responsive design and action menu ([3237e9b](https://github.com/mujan5427/save-it-frontend/commit/3237e9b3f56e0631b0d58bfec015ec3e6064f417))
+* **bookmark:** implement responsive action menu in CategoriesPage ([0e37494](https://github.com/mujan5427/save-it-frontend/commit/0e37494a74ea618418aff6921d4a456efc8ae9ff))
+
 # [1.10.0](https://github.com/mujan5427/save-it-frontend/compare/v1.9.0...v1.10.0) (2026-03-01)
 
 
