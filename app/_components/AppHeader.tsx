@@ -34,12 +34,20 @@ export function AppHeader() {
             <span className="hidden sm:block">Save It</span>
           </Link>
           {email && (
-            <Link
-              href="/bookmarks"
-              className="shrink-0 rounded-md px-2 py-1.5 text-sm font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-zinc-50"
-            >
-              書籤
-            </Link>
+            <>
+              <Link
+                href="/bookmarks"
+                className="shrink-0 rounded-md px-2 py-1.5 text-sm font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-zinc-50"
+              >
+                書籤
+              </Link>
+              <Link
+                href="/bookmarks/categories"
+                className="shrink-0 rounded-md px-2 py-1.5 text-sm font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-zinc-50"
+              >
+                分類
+              </Link>
+            </>
           )}
         </div>
 
