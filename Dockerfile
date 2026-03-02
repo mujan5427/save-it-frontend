@@ -24,6 +24,13 @@ RUN pnpm run build
 # Production stage: serve static export (no SSR)
 FROM node:20-bookworm-slim
 
+RUN apt-get update -y && apt-get install -y --no-install-recommends \
+  curl \
+  dnsutils \
+  netcat-openbsd \
+  vim \
+  && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 
 ENV NODE_ENV=production
