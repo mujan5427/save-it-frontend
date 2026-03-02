@@ -1,4 +1,4 @@
-import { apiUrl, getApiBase } from './api';
+import { apiFetch } from './api';
 import type { Bookmark, BookmarksResponse } from '@/types/bookmark';
 import type { Category } from '@/types/bookmark';
 
@@ -6,8 +6,7 @@ export async function fetchBookmarks(
   creatorEmail: string,
 ): Promise<Bookmark[]> {
   const email = encodeURIComponent(creatorEmail);
-  const url = apiUrl(`/bookmarks?creator_email=${email}`);
-  const res = await fetch(url);
+  const res = await apiFetch(`/bookmarks?creator_email=${email}`);
   const json = (await res.json()) as BookmarksResponse;
   if (json.status === 'success' && Array.isArray(json.data)) return json.data;
   return [];
@@ -19,10 +18,9 @@ export async function fetchBookmarksByCategory(
   creatorEmail: string,
 ): Promise<Bookmark[]> {
   const email = encodeURIComponent(creatorEmail);
-  const url = apiUrl(
+  const res = await apiFetch(
     `/bookmarks/categories/${encodeURIComponent(categoryId)}/bookmarks?creator_email=${email}`,
   );
-  const res = await fetch(url);
   if (res.status === 404) return [];
   const json = (await res.json()) as BookmarksResponse;
   if (json.status === 'success' && Array.isArray(json.data)) return json.data;
@@ -37,8 +35,7 @@ export async function updateBookmarkCustom(
     custom_cover_photo_url?: string | null;
   },
 ): Promise<void> {
-  const url = apiUrl(`/bookmarks/${id}`);
-  const res = await fetch(url, {
+  const res = await apiFetch(`/bookmarks/${id}`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -58,8 +55,7 @@ export async function deleteBookmarks(
   ids: string[],
   creatorEmail: string,
 ): Promise<{ deletedCount: number }> {
-  const url = apiUrl('/bookmarks');
-  const res = await fetch(url, {
+  const res = await apiFetch('/bookmarks', {
     method: 'DELETE',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ ids, creator_email: creatorEmail }),
@@ -74,8 +70,7 @@ export async function assignBookmarkToCategory(
   creatorEmail: string,
   categoryId: string | null,
 ): Promise<void> {
-  const url = apiUrl(`/bookmarks/${bookmarkId}/category`);
-  const res = await fetch(url, {
+  const res = await apiFetch(`/bookmarks/${bookmarkId}/category`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -91,14 +86,11 @@ export async function uploadImage(
   file: File,
   creatorEmail: string,
 ): Promise<string> {
-  const url = apiUrl('/uploads/image');
   const form = new FormData();
   form.append('file', file);
   form.append('creator_email', creatorEmail);
-  const res = await fetch(url, { method: 'POST', body: form });
+  const res = await apiFetch('/uploads/image', { method: 'POST', body: form });
   if (!res.ok) throw new Error('上傳失敗');
   const json = (await res.json()) as { key: string };
-  const base = getApiBase();
-  const path = json.key;
-  return path;
+  return json.key;
 }

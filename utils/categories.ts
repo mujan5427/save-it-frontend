@@ -1,17 +1,15 @@
-import { apiUrl } from './api';
+import { apiFetch } from './api';
 import type { Category } from '@/types/bookmark';
 
 export async function fetchCategories(): Promise<Category[]> {
-  const url = apiUrl('/bookmarks/categories');
-  const res = await fetch(url);
+  const res = await apiFetch('/bookmarks/categories');
   if (!res.ok) return [];
   const data = (await res.json()) as Category[];
   return Array.isArray(data) ? data : [];
 }
 
 export async function createCategory(name: string): Promise<Category> {
-  const url = apiUrl('/bookmarks/categories');
-  const res = await fetch(url, {
+  const res = await apiFetch('/bookmarks/categories', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ name: name.trim() }),
@@ -21,8 +19,7 @@ export async function createCategory(name: string): Promise<Category> {
 }
 
 export async function updateCategory(id: string, name: string): Promise<void> {
-  const url = apiUrl(`/bookmarks/categories/${id}`);
-  const res = await fetch(url, {
+  const res = await apiFetch(`/bookmarks/categories/${id}`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ name: name.trim() }),
@@ -31,8 +28,7 @@ export async function updateCategory(id: string, name: string): Promise<void> {
 }
 
 export async function deleteCategories(ids: string[]): Promise<{ deletedCount: number }> {
-  const url = apiUrl('/bookmarks/categories');
-  const res = await fetch(url, {
+  const res = await apiFetch('/bookmarks/categories', {
     method: 'DELETE',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ ids }),
