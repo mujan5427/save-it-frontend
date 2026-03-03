@@ -1,3 +1,10 @@
+# [1.15.0](https://github.com/mujan5427/save-it-frontend/compare/v1.14.0...v1.15.0) (2026-03-03)
+
+
+### Features
+
+* **layout:** add viewport configuration for responsive design ([dfbc871](https://github.com/mujan5427/save-it-frontend/commit/dfbc87134eaece7a6355e1f91f84d87dba40ad9c))
+
 # [1.14.0](https://github.com/mujan5427/save-it-frontend/compare/v1.13.4...v1.14.0) (2026-03-03)
 
 
