@@ -111,7 +111,7 @@ export function EditBookmarkModal({
               type="file"
               accept="image/*"
               onChange={handleFileChange}
-              className="w-full text-sm text-zinc-600 dark:text-zinc-400"
+              className="w-full cursor-pointer rounded-lg border border-dashed border-zinc-300 bg-zinc-50 px-3 py-3 text-sm text-zinc-600 hover:border-zinc-400 dark:border-zinc-600 dark:bg-zinc-800/40 dark:text-zinc-200 dark:hover:border-zinc-500"
             />
             <div className="mt-2 aspect-video w-32 overflow-hidden rounded-lg bg-zinc-100 dark:bg-zinc-800">
               {imagePreview ? (
