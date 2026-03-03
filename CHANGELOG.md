@@ -1,3 +1,10 @@
+# [1.14.0](https://github.com/mujan5427/save-it-frontend/compare/v1.13.4...v1.14.0) (2026-03-03)
+
+
+### Features
+
+* **translations:** add ogStatus labels to English and Chinese dictionaries ([7a24141](https://github.com/mujan5427/save-it-frontend/commit/7a2414137e40b9efbd6a4a6305fe6359dc232a06))
+
 ## [1.13.4](https://github.com/mujan5427/save-it-frontend/compare/v1.13.3...v1.13.4) (2026-03-03)
 
 ## [1.13.3](https://github.com/mujan5427/save-it-frontend/compare/v1.13.2...v1.13.3) (2026-03-03)
