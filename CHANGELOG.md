@@ -1,3 +1,10 @@
+## [1.15.1](https://github.com/mujan5427/save-it-frontend/compare/v1.15.0...v1.15.1) (2026-03-03)
+
+
+### Bug Fixes
+
+* **BookmarkListRow:** improve ogStatus label visibility logic ([8c60d84](https://github.com/mujan5427/save-it-frontend/commit/8c60d84657f36a01ce201bd1bac4512ce65c545b))
+
 # [1.15.0](https://github.com/mujan5427/save-it-frontend/compare/v1.14.0...v1.15.0) (2026-03-03)
 
 
