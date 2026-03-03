@@ -75,6 +75,11 @@ jobs:
           tags: |
             ghcr.io/${{ github.repository_owner }}/save-it-frontend:${{ steps.package_version.outputs.version }}
             ghcr.io/${{ github.repository_owner }}/save-it-frontend:latest
+          build-args: |
+            NEXT_PUBLIC_SUPABASE_URL=${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+            NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY=${{ secrets.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY }}
+            NEXT_PUBLIC_API_URL=${{ secrets.NEXT_PUBLIC_API_URL }}
+            NEXT_PUBLIC_CDN_URL=${{ secrets.NEXT_PUBLIC_CDN_URL }}
 
       - name: Trigger Render.com deployment
         run: curl -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
