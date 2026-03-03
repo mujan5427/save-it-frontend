@@ -95,7 +95,13 @@
     "edit": "Edit",
     "addToCategory": "Add to category",
     "delete": "Delete",
-    "confirmDeleteBookmark": "Delete this bookmark?"
+    "confirmDeleteBookmark": "Delete this bookmark?",
+    "ogStatus": {
+      "pending": "Pending",
+      "processing": "Processing",
+      "done": "Ready",
+      "error": "Failed to process"
+    }
   },
   "editBookmark": {
     "title": "Edit bookmark",

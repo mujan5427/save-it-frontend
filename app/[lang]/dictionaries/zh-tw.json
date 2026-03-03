@@ -95,7 +95,13 @@
     "edit": "編輯",
     "addToCategory": "加入分類",
     "delete": "刪除",
-    "confirmDeleteBookmark": "確定要刪除此書籤？"
+    "confirmDeleteBookmark": "確定要刪除此書籤？",
+    "ogStatus": {
+      "pending": "待處理",
+      "processing": "處理中",
+      "done": "已完成",
+      "error": "處理失敗"
+    }
   },
   "editBookmark": {
     "title": "編輯書籤",

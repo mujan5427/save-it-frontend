@@ -1,6 +1,7 @@
 'use client';
 
 import type { Bookmark } from '@/types/bookmark';
+import { useTranslations } from '../[lang]/I18nProvider';
 
 function bookmarkImageSrc(b: Bookmark): string {
   const thumbnailUrl = b.thumbnail_url?.trim() ?? '';
@@ -42,10 +43,22 @@ export function BookmarkListRow({
   renderActions,
   linkToUrl = true,
 }: BookmarkListRowProps) {
+  const { t } = useTranslations();
   const imageSrc = bookmarkImageSrc(b);
   const title = bookmarkDisplayTitle(b);
   const description = (b.description ?? '').trim();
   const publisher = (b.publisher ?? '').trim();
+
+  const ogStatusLabel =
+    b.og_status === 'pending'
+      ? t('bookmarkRow.ogStatus.pending')
+      : b.og_status === 'processing'
+        ? t('bookmarkRow.ogStatus.processing')
+        : b.og_status === 'error'
+          ? t('bookmarkRow.ogStatus.error')
+          : b.og_status === 'done'
+            ? null
+            : null;
 
   const mainContent = (
     <>
@@ -75,9 +88,9 @@ export function BookmarkListRow({
             {publisher}
           </span>
         ) : null}
-        {b.og_status === 'pending' ? (
+        {ogStatusLabel ? (
           <span className="absolute right-1 top-1 rounded bg-zinc-800/80 px-1.5 py-0.5 text-[10px] text-white">
-            處理中
+            {ogStatusLabel}
           </span>
         ) : null}
       </div>
