@@ -81,5 +81,5 @@ jobs:
             NEXT_PUBLIC_API_URL=${{ secrets.NEXT_PUBLIC_API_URL }}
             NEXT_PUBLIC_CDN_URL=${{ secrets.NEXT_PUBLIC_CDN_URL }}
 
-      - name: Trigger Render.com deployment
-        run: curl -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
+      # - name: Trigger Render.com deployment
+      #   run: curl -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
