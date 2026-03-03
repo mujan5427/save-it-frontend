@@ -62,15 +62,15 @@ export function BookmarkListRow({
 
   const mainContent = (
     <>
-      <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 pr-3">
+      <div className="flex min-w-0 flex-1 flex-col justify-center gap-1">
         <p
-          className="min-w-0 truncate text-sm font-medium text-zinc-900 dark:text-zinc-100"
+          className="line-clamp-2 min-w-0 text-base font-medium text-zinc-900 dark:text-zinc-100"
           title={title}
         >
           {title || '—'}
         </p>
         {description ? (
-          <p className="line-clamp-2 min-w-0 text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="line-clamp-2 min-w-0 text-sm text-zinc-500 dark:text-zinc-400">
             {description}
           </p>
         ) : null}
