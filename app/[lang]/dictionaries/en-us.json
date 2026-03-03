@@ -10,8 +10,8 @@
   },
   "home": {
     "loading": "Loading…",
-    "signedIn": "Signed in with Supabase session: {email}",
-    "notSignedIn": "Not signed in. Supabase client is connected (session will show after login)."
+    "signedIn": "Signed in : {email}",
+    "notSignedIn": "Not signed in."
   },
   "login": {
     "title": "Sign in",

@@ -10,8 +10,8 @@
   },
   "home": {
     "loading": "載入中…",
-    "signedIn": "已使用 Supabase 取得 session：{email}",
-    "notSignedIn": "未登入。Supabase client 已串接（登入後會顯示 session）。"
+    "signedIn": "已登入：{email}",
+    "notSignedIn": "未登入。"
   },
   "login": {
     "title": "登入",
