@@ -60,6 +60,10 @@ export function BookmarkListRow({
             ? null
             : null;
 
+  const shouldShowOgStatusLabel =
+    !!ogStatusLabel &&
+    (b.og_status !== 'error' || (!publisher && !imageSrc));
+
   const mainContent = (
     <>
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-1">
@@ -88,7 +92,7 @@ export function BookmarkListRow({
             {publisher}
           </span>
         ) : null}
-        {ogStatusLabel ? (
+        {shouldShowOgStatusLabel ? (
           <span className="absolute right-1 top-1 rounded bg-zinc-800/80 px-1.5 py-0.5 text-[10px] text-white">
             {ogStatusLabel}
           </span>
