@@ -135,7 +135,7 @@ function CategoriesPageContent() {
     return (
       <div className="w-full space-y-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex min-w-0 flex-1 items-center gap-2">
+          <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
             <Link
               href={`/${locale}/bookmarks/categories`}
               className="shrink-0 text-sm text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
