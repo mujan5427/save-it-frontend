@@ -1,3 +1,10 @@
+# [1.17.0](https://github.com/mujan5427/save-it-frontend/compare/v1.16.0...v1.17.0) (2026-03-05)
+
+
+### Features
+
+* **icon:** add new apple icon for enhanced branding ([732369f](https://github.com/mujan5427/save-it-frontend/commit/732369fcbd59e18f7d2bb8159acd57944722e350))
+
 # [1.16.0](https://github.com/mujan5427/save-it-frontend/compare/v1.15.3...v1.16.0) (2026-03-05)
 
 
