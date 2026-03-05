@@ -1,3 +1,10 @@
+# [1.16.0](https://github.com/mujan5427/save-it-frontend/compare/v1.15.3...v1.16.0) (2026-03-05)
+
+
+### Features
+
+* **favicon:** add new favicon and update layout metadata ([b4b0569](https://github.com/mujan5427/save-it-frontend/commit/b4b05693076adf739a18865221741c16bc08d4b1))
+
 ## [1.15.3](https://github.com/mujan5427/save-it-frontend/compare/v1.15.2...v1.15.3) (2026-03-03)
 
 
