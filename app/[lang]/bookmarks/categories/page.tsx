@@ -1,7 +1,12 @@
 'use client';
 
 import { useAuth } from '../../../providers';
-import { fetchCategories, createCategory, updateCategory, deleteCategories } from '@/utils/categories';
+import {
+  fetchCategories,
+  createCategory,
+  updateCategory,
+  deleteCategories,
+} from '@/utils/categories';
 import { fetchBookmarksByCategory } from '@/utils/bookmarks';
 import type { Category } from '@/types/bookmark';
 import type { Bookmark } from '@/types/bookmark';
@@ -30,7 +35,15 @@ function useIsDesktop() {
 export default function CategoriesPage() {
   const { t } = useTranslations();
   return (
-    <Suspense fallback={<div className="flex min-h-[40vh] items-center justify-center"><p className="text-sm text-zinc-500 dark:text-zinc-400">{t('categories.loading')}</p></div>}>
+    <Suspense
+      fallback={
+        <div className="flex min-h-[40vh] items-center justify-center">
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            {t('categories.loading')}
+          </p>
+        </div>
+      }
+    >
       <CategoriesPageContent />
     </Suspense>
   );
@@ -49,7 +62,9 @@ function CategoriesPageContent() {
   const [selectMode, setSelectMode] = useState(false);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [bookmarkSelectMode, setBookmarkSelectMode] = useState(false);
-  const [selectedBookmarkIds, setSelectedBookmarkIds] = useState<Set<string>>(new Set());
+  const [selectedBookmarkIds, setSelectedBookmarkIds] = useState<Set<string>>(
+    new Set(),
+  );
 
   const reload = useCallback(() => {
     if (!email) return;
@@ -78,15 +93,18 @@ function CategoriesPageContent() {
   }, [user?.email, authLoading, router, reload, locale]);
 
   const categoryBookmarks = useMemo(
-    () => (categoryId ? bookmarks.filter((b) => b.category_id === categoryId) : []),
-    [categoryId, bookmarks]
+    () =>
+      categoryId ? bookmarks.filter((b) => b.category_id === categoryId) : [],
+    [categoryId, bookmarks],
   );
   const categoryName = useMemo(
     () =>
       categoryId
-        ? (bookmarks[0]?.category_name ?? categories.find((c) => c.id === categoryId)?.name ?? t('categories.categoryDefault'))
+        ? (bookmarks[0]?.category_name ??
+          categories.find((c) => c.id === categoryId)?.name ??
+          t('categories.categoryDefault'))
         : '',
-    [categoryId, bookmarks, categories, t]
+    [categoryId, bookmarks, categories, t],
   );
 
   const handleSelectChange = useCallback((id: string, selected: boolean) => {
@@ -98,14 +116,17 @@ function CategoriesPageContent() {
     });
   }, []);
 
-  const handleBookmarkSelectChange = useCallback((id: string, selected: boolean) => {
-    setSelectedBookmarkIds((prev) => {
-      const next = new Set(prev);
-      if (selected) next.add(id);
-      else next.delete(id);
-      return next;
-    });
-  }, []);
+  const handleBookmarkSelectChange = useCallback(
+    (id: string, selected: boolean) => {
+      setSelectedBookmarkIds((prev) => {
+        const next = new Set(prev);
+        if (selected) next.add(id);
+        else next.delete(id);
+        return next;
+      });
+    },
+    [],
+  );
 
   const toggleSelectAll = useCallback(() => {
     if (selectedIds.size >= categories.length) {
@@ -126,7 +147,9 @@ function CategoriesPageContent() {
   if (authLoading || !user) {
     return (
       <div className="flex min-h-[40vh] items-center justify-center">
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">{t('categories.loading')}</p>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">
+          {t('categories.loading')}
+        </p>
       </div>
     );
   }
@@ -149,12 +172,21 @@ function CategoriesPageContent() {
           {categoryBookmarks.length > 0 ? (
             bookmarkSelectMode ? (
               <div className="flex items-center gap-2">
-                <button type="button" onClick={toggleBookmarkSelectAll} className="text-sm text-zinc-600 dark:text-zinc-400">
-                  {selectedBookmarkIds.size >= categoryBookmarks.length ? t('categories.cancelSelectAll') : t('categories.selectAll')}
+                <button
+                  type="button"
+                  onClick={toggleBookmarkSelectAll}
+                  className="text-sm text-zinc-600 dark:text-zinc-400"
+                >
+                  {selectedBookmarkIds.size >= categoryBookmarks.length
+                    ? t('categories.cancelSelectAll')
+                    : t('categories.selectAll')}
                 </button>
                 <button
                   type="button"
-                  onClick={() => { setBookmarkSelectMode(false); setSelectedBookmarkIds(new Set()); }}
+                  onClick={() => {
+                    setBookmarkSelectMode(false);
+                    setSelectedBookmarkIds(new Set());
+                  }}
                   className="rounded-md border border-zinc-200 px-3 py-1.5 text-sm dark:border-white/10"
                 >
                   {t('common.cancel')}
@@ -173,13 +205,23 @@ function CategoriesPageContent() {
         </div>
         {categoryBookmarks.length === 0 && !loading ? (
           <div className="rounded-2xl border border-zinc-200 bg-white p-8 text-center dark:border-white/10 dark:bg-white/5">
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">{t('categories.emptyBookmarks')}</p>
-            <Link href={`/${locale}/bookmarks`} className="mt-2 inline-block text-sm text-zinc-600 underline dark:text-zinc-400">{t('categories.goToBookmarks')}</Link>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">
+              {t('categories.emptyBookmarks')}
+            </p>
+            <Link
+              href={`/${locale}/bookmarks`}
+              className="mt-2 inline-block text-sm text-zinc-600 underline dark:text-zinc-400"
+            >
+              {t('categories.goToBookmarks')}
+            </Link>
           </div>
         ) : loading ? (
           <ul className="flex flex-col gap-3">
             {[1, 2, 3].map((i) => (
-              <li key={i} className="flex items-center gap-3 rounded-xl border border-zinc-200 bg-white p-3 dark:border-white/10 dark:bg-white/5">
+              <li
+                key={i}
+                className="flex items-center gap-3 rounded-xl border border-zinc-200 bg-white p-3 dark:border-white/10 dark:bg-white/5"
+              >
                 <div className="h-4 w-4 shrink-0 animate-pulse rounded bg-zinc-200 dark:bg-zinc-700" />
                 <div className="min-w-0 flex-1 space-y-2">
                   <div className="h-4 w-3/4 animate-pulse rounded bg-zinc-200 dark:bg-zinc-700" />
@@ -225,7 +267,10 @@ function CategoriesPageContent() {
               setBookmarkSelectMode(false);
               reload();
             }}
-            onCancel={() => { setSelectedBookmarkIds(new Set()); setBookmarkSelectMode(false); }}
+            onCancel={() => {
+              setSelectedBookmarkIds(new Set());
+              setBookmarkSelectMode(false);
+            }}
           />
         ) : null}
       </div>
@@ -247,7 +292,9 @@ function CategoriesPageContent() {
                   onClick={toggleSelectAll}
                   className="text-sm text-zinc-600 dark:text-zinc-400"
                 >
-                  {selectedIds.size >= categories.length ? t('categories.cancelSelectAll') : t('categories.selectAll')}
+                  {selectedIds.size >= categories.length
+                    ? t('categories.cancelSelectAll')
+                    : t('categories.selectAll')}
                 </button>
                 <button
                   type="button"
@@ -371,7 +418,9 @@ function CreateCategoryModal({
       await createCategory(trimmed);
       onCreated();
     } catch (err) {
-      setError(err instanceof Error ? err.message : t('categories.createFailed'));
+      setError(
+        err instanceof Error ? err.message : t('categories.createFailed'),
+      );
     } finally {
       setSaving(false);
     }
@@ -379,9 +428,15 @@ function CreateCategoryModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/50" aria-hidden onClick={onClose} />
+      <div
+        className="absolute inset-0 bg-black/50"
+        aria-hidden
+        onClick={onClose}
+      />
       <div className="relative w-full max-w-sm rounded-2xl border border-zinc-200 bg-white p-6 shadow-xl dark:border-white/10 dark:bg-zinc-900">
-        <h2 className="mb-4 text-lg font-semibold">{t('categories.createCategory')}</h2>
+        <h2 className="mb-4 text-lg font-semibold">
+          {t('categories.createCategory')}
+        </h2>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="mb-1 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
@@ -451,7 +506,10 @@ function CategoryCard({
         href={`/${locale}/bookmarks/categories?category=${category.id}`}
         className="block"
         onClick={(e) => {
-          if (selectMode || (e.target as HTMLElement).closest('button, input, label')) {
+          if (
+            selectMode ||
+            (e.target as HTMLElement).closest('button, input, label')
+          ) {
             e.preventDefault();
           }
         }}
@@ -480,7 +538,7 @@ function CategoryCard({
               e.preventDefault();
               setMenuOpen((v) => !v);
             }}
-            className="rounded bg-white/90 p-1 text-zinc-600 hover:bg-white dark:bg-black/60 dark:text-zinc-300 dark:hover:bg-black/80"
+            className="flex h-8 w-8 items-center justify-center rounded-[8px] bg-white/90 text-zinc-600 hover:bg-white dark:bg-black/60 dark:text-zinc-300 dark:hover:bg-black/80"
             aria-label={t('common.more')}
           >
             ⋮
@@ -576,9 +634,15 @@ function EditCategoryModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/50" aria-hidden onClick={onClose} />
+      <div
+        className="absolute inset-0 bg-black/50"
+        aria-hidden
+        onClick={onClose}
+      />
       <div className="relative w-full max-w-sm rounded-2xl border border-zinc-200 bg-white p-6 shadow-xl dark:border-white/10 dark:bg-zinc-900">
-        <h2 className="mb-4 text-lg font-semibold">{t('categories.editCategoryName')}</h2>
+        <h2 className="mb-4 text-lg font-semibold">
+          {t('categories.editCategoryName')}
+        </h2>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="mb-1 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
@@ -685,17 +749,51 @@ function BatchDeleteCategoriesBar({
   );
 }
 
-function BatchDeleteBookmarksBar({ count, onConfirm, onCancel }: { count: number; onConfirm: () => Promise<void>; onCancel: () => void }) {
+function BatchDeleteBookmarksBar({
+  count,
+  onConfirm,
+  onCancel,
+}: {
+  count: number;
+  onConfirm: () => Promise<void>;
+  onCancel: () => void;
+}) {
   const { t } = useTranslations();
   const [confirming, setConfirming] = useState(false);
   const [loading, setLoading] = useState(false);
   if (confirming) {
     return (
       <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-zinc-200 bg-white p-4 dark:border-white/10 dark:bg-black">
-        <p className="mb-3 text-sm text-zinc-700 dark:text-zinc-300">{t('categories.deleteConfirmCount', { count })}</p>
+        <p className="mb-3 text-sm text-zinc-700 dark:text-zinc-300">
+          {t('categories.deleteConfirmCount', { count })}
+        </p>
         <div className="flex gap-2">
-          <button type="button" disabled={loading} onClick={async () => { setLoading(true); try { await onConfirm(); } finally { setLoading(false); } }} className="rounded-md bg-red-600 px-4 py-2 text-sm text-white hover:bg-red-700 disabled:opacity-50">{loading ? t('categories.deleting') : t('categories.confirmDelete')}</button>
-          <button type="button" disabled={loading} onClick={() => { setConfirming(false); onCancel(); }} className="rounded-md border border-zinc-200 px-4 py-2 text-sm dark:border-white/10">{t('common.cancel')}</button>
+          <button
+            type="button"
+            disabled={loading}
+            onClick={async () => {
+              setLoading(true);
+              try {
+                await onConfirm();
+              } finally {
+                setLoading(false);
+              }
+            }}
+            className="rounded-md bg-red-600 px-4 py-2 text-sm text-white hover:bg-red-700 disabled:opacity-50"
+          >
+            {loading ? t('categories.deleting') : t('categories.confirmDelete')}
+          </button>
+          <button
+            type="button"
+            disabled={loading}
+            onClick={() => {
+              setConfirming(false);
+              onCancel();
+            }}
+            className="rounded-md border border-zinc-200 px-4 py-2 text-sm dark:border-white/10"
+          >
+            {t('common.cancel')}
+          </button>
         </div>
       </div>
     );
@@ -703,8 +801,16 @@ function BatchDeleteBookmarksBar({ count, onConfirm, onCancel }: { count: number
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-zinc-200 bg-white p-4 dark:border-white/10 dark:bg-black">
       <div className="flex items-center justify-between">
-        <span className="text-sm text-zinc-700 dark:text-zinc-300">{t('categories.selectedCount', { count })}</span>
-        <button type="button" onClick={() => setConfirming(true)} className="rounded-md bg-red-600 px-4 py-2 text-sm text-white hover:bg-red-700">{t('categories.delete')}</button>
+        <span className="text-sm text-zinc-700 dark:text-zinc-300">
+          {t('categories.selectedCount', { count })}
+        </span>
+        <button
+          type="button"
+          onClick={() => setConfirming(true)}
+          className="rounded-md bg-red-600 px-4 py-2 text-sm text-white hover:bg-red-700"
+        >
+          {t('categories.delete')}
+        </button>
       </div>
     </div>
   );

@@ -85,6 +85,8 @@ export function BookmarkRowActions({
   const [menuOpen, setMenuOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
   const [categoryPickerOpen, setCategoryPickerOpen] = useState(false);
+  const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const isDesktop = useIsDesktop();
 
   if (disabled) return null;
@@ -102,12 +104,21 @@ export function BookmarkRowActions({
   };
 
   const { t } = useTranslations();
-  const handleDelete = async () => {
+
+  const handleDelete = () => {
     closeMenu();
-    if (typeof window === 'undefined') return;
-    if (!window.confirm(t('bookmarkRow.confirmDeleteBookmark'))) return;
-    await deleteBookmarks([bookmark.id], creatorEmail);
-    onDeleted();
+    setDeleteConfirmOpen(true);
+  };
+
+  const confirmDelete = async () => {
+    setDeleting(true);
+    try {
+      await deleteBookmarks([bookmark.id], creatorEmail);
+      setDeleteConfirmOpen(false);
+      onDeleted();
+    } finally {
+      setDeleting(false);
+    }
   };
 
   return (
@@ -187,6 +198,40 @@ export function BookmarkRowActions({
             onCategoryChange();
           }}
         />
+      ) : null}
+      {deleteConfirmOpen ? (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div
+            className="absolute inset-0 bg-black/50"
+            aria-hidden
+            onClick={() => {
+              if (!deleting) setDeleteConfirmOpen(false);
+            }}
+          />
+          <div className="relative w-full max-w-sm rounded-2xl border border-zinc-200 bg-white p-6 shadow-xl dark:border-white/10 dark:bg-zinc-900">
+            <p className="mb-4 text-sm text-zinc-700 dark:text-zinc-300">
+              {t('bookmarkRow.confirmDeleteBookmark')}
+            </p>
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={() => setDeleteConfirmOpen(false)}
+                className="rounded-lg border border-zinc-200 px-4 py-2 text-sm dark:border-white/10"
+              >
+                {t('common.cancel')}
+              </button>
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={confirmDelete}
+                className="rounded-lg bg-red-600 px-4 py-2 text-sm text-white hover:bg-red-700 disabled:opacity-50"
+              >
+                {deleting ? t('bookmarks.deleting') : t('bookmarks.deleteConfirm')}
+              </button>
+            </div>
+          </div>
+        </div>
       ) : null}
     </>
   );
