@@ -1,6 +1,7 @@
 'use client';
 
 import type { Bookmark } from '@/types/bookmark';
+import { formatLocalDateTime } from '@/utils/date';
 import { useTranslations } from '../[lang]/I18nProvider';
 
 function bookmarkImageSrc(b: Bookmark): string {
@@ -78,6 +79,11 @@ export function BookmarkListRow({
             {description}
           </p>
         ) : null}
+        <p className="text-xs text-zinc-400 dark:text-zinc-500">
+          {t('bookmarkRow.savedAt', {
+            date: formatLocalDateTime(b.createdAt),
+          })}
+        </p>
       </div>
       <div className="relative h-24 w-40 shrink-0 overflow-hidden rounded-lg bg-zinc-100 dark:bg-zinc-900">
         {imageSrc ? (

@@ -96,6 +96,7 @@
     "addToCategory": "Add to category",
     "delete": "Delete",
     "confirmDeleteBookmark": "Delete this bookmark?",
+    "savedAt": "Saved {date}",
     "ogStatus": {
       "pending": "Pending",
       "processing": "Processing",

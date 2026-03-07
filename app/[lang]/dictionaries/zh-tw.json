@@ -96,6 +96,7 @@
     "addToCategory": "加入分類",
     "delete": "刪除",
     "confirmDeleteBookmark": "確定要刪除此書籤？",
+    "savedAt": "儲存於 {date}",
     "ogStatus": {
       "pending": "待處理",
       "processing": "處理中",
