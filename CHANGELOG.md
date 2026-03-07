@@ -1,3 +1,10 @@
+# [1.18.0](https://github.com/mujan5427/save-it-frontend/compare/v1.17.0...v1.18.0) (2026-03-07)
+
+
+### Features
+
+* **translations:** add "savedAt" message to English and Chinese dictionaries ([0a0edf0](https://github.com/mujan5427/save-it-frontend/commit/0a0edf0c2eeac142c704f49ace7d7cefe079c0ed))
+
 # [1.17.0](https://github.com/mujan5427/save-it-frontend/compare/v1.16.0...v1.17.0) (2026-03-05)
 
 
