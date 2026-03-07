@@ -8,6 +8,8 @@ import { useTranslations } from '../I18nProvider';
 const EMAIL_RE =
   /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
 
+const RESEND_COOLDOWN_SECONDS = 60;
+
 function LoginContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -19,7 +21,18 @@ function LoginContent() {
     'idle' | 'sending' | 'sent' | 'verifying' | 'error'
   >('idle');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [resendCooldownSeconds, setResendCooldownSeconds] = useState(0);
   const [codeStepReached, setCodeStepReached] = useState(false);
+
+  useEffect(() => {
+    if (status !== 'sent') return;
+    setResendCooldownSeconds(RESEND_COOLDOWN_SECONDS);
+    const timer = setInterval(() => {
+      setResendCooldownSeconds((s) => (s <= 1 ? 0 : s - 1));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [status]);
+
   useEffect(() => {
     if (status === 'sent') setCodeStepReached(true);
   }, [status]);
@@ -148,10 +161,12 @@ function LoginContent() {
               <button
                 type="button"
                 onClick={handleResend}
-                disabled={status === 'sending'}
-                className="h-11 rounded-xl border border-zinc-200 px-4 text-sm font-medium text-zinc-700 disabled:opacity-60 dark:border-white/10 dark:text-zinc-300"
+                disabled={status === 'sending' || resendCooldownSeconds > 0}
+                className="h-11 rounded-xl border border-zinc-200 px-4 text-sm font-medium text-zinc-700 disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/10 dark:text-zinc-300"
               >
-                {t('login.resend')}
+                {resendCooldownSeconds > 0
+                  ? t('login.resendInSeconds', { seconds: resendCooldownSeconds })
+                  : t('login.resend')}
               </button>
               <button
                 type="submit"

@@ -21,6 +21,7 @@
     "codeSent": "Code sent to {email}. Enter the 6-digit code from the email.",
     "codeLabel": "Verification code",
     "resend": "Resend",
+    "resendInSeconds": "Resend in {seconds} s",
     "errors": {
       "emailRequired": "Please enter your email",
       "invalidEmail": "Please enter a valid email",
