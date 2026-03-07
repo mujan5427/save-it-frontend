@@ -1,3 +1,10 @@
+# [1.19.0](https://github.com/mujan5427/save-it-frontend/compare/v1.18.1...v1.19.0) (2026-03-07)
+
+
+### Features
+
+* **login:** add resend cooldown feature and update translations ([64efb4f](https://github.com/mujan5427/save-it-frontend/commit/64efb4f21c1f33ff189f33cd99d30956f5b10531))
+
 ## [1.18.1](https://github.com/mujan5427/save-it-frontend/compare/v1.18.0...v1.18.1) (2026-03-07)
 
 # [1.18.0](https://github.com/mujan5427/save-it-frontend/compare/v1.17.0...v1.18.0) (2026-03-07)
