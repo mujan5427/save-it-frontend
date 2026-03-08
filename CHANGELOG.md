@@ -1,3 +1,10 @@
+# [1.21.0](https://github.com/mujan5427/save-it-frontend/compare/v1.20.0...v1.21.0) (2026-03-08)
+
+
+### Features
+
+* **amplitude:** integrate Amplitude analytics and session replay ([cef005c](https://github.com/mujan5427/save-it-frontend/commit/cef005c7bf82c5ffa27b79ef4bc7698ea7277a38))
+
 # [1.20.0](https://github.com/mujan5427/save-it-frontend/compare/v1.19.0...v1.20.0) (2026-03-08)
 
 
