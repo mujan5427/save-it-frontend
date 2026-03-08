@@ -13,6 +13,7 @@
     "release:dry-run": "semantic-release --dry-run"
   },
   "dependencies": {
+    "@amplitude/unified": "^1.0.2",
     "@sentry/nextjs": "^10",
     "@supabase/ssr": "^0.5.2",
     "@supabase/supabase-js": "^2.49.1",

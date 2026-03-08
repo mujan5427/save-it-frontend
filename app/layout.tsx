@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import { Suspense } from 'react';
 import './globals.css';
+import { Amplitude } from '@/amplitude';
 import { AuthProvider } from './providers';
 import { AuthUrlErrorHandler } from './_components/AuthUrlErrorHandler';
 
@@ -38,6 +39,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <AuthProvider>
+          <Amplitude />
           <Suspense fallback={null}>
             <AuthUrlErrorHandler />
           </Suspense>
