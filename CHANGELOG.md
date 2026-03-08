@@ -1,3 +1,10 @@
+# [1.20.0](https://github.com/mujan5427/save-it-frontend/compare/v1.19.0...v1.20.0) (2026-03-08)
+
+
+### Features
+
+* **sentry:** integrate Sentry for error tracking and performance monitoring ([92d04fc](https://github.com/mujan5427/save-it-frontend/commit/92d04fca76d9b680d0fc912adc9bba79bdb4488a))
+
 # [1.19.0](https://github.com/mujan5427/save-it-frontend/compare/v1.18.1...v1.19.0) (2026-03-07)
 
 
