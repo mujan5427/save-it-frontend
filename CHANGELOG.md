@@ -1,3 +1,10 @@
+# [1.22.0](https://github.com/mujan5427/save-it-frontend/compare/v1.21.0...v1.22.0) (2026-03-08)
+
+
+### Features
+
+* **analytics:** add Google Tag Manager integration ([9a79084](https://github.com/mujan5427/save-it-frontend/commit/9a79084f6d2402596e99ec5fe023f09469dc7c1c))
+
 # [1.21.0](https://github.com/mujan5427/save-it-frontend/compare/v1.20.0...v1.21.0) (2026-03-08)
 
 
