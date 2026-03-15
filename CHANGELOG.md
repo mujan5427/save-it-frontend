@@ -1,3 +1,11 @@
+# [1.23.0](https://github.com/mujan5427/save-it-frontend/compare/v1.22.0...v1.23.0) (2026-03-15)
+
+
+### Features
+
+* **homepage:** add contact email section and update translations ([0b10a76](https://github.com/mujan5427/save-it-frontend/commit/0b10a76b5ec9957f2b08760bdf3ed4e6991f56a7))
+* **toast:** integrate Sonner for toast notifications and update translations ([c0d00a9](https://github.com/mujan5427/save-it-frontend/commit/c0d00a9bf327bec1ce602c9ba486534400219b97))
+
 # [1.22.0](https://github.com/mujan5427/save-it-frontend/compare/v1.21.0...v1.22.0) (2026-03-08)
 
 
