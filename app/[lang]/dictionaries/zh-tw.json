@@ -13,15 +13,17 @@
     "signedIn": "已登入：{email}",
     "notSignedIn": "未登入。",
     "hero": {
-      "step": "只要一個步驟",
+      "howToSaveBookmarks": "如何儲存書籤？",
       "sendToEmail": "將任何連結透過 Email 發送至 {email}",
       "copyLabel": "複製 Email",
       "copied": "已複製到剪貼簿",
-      "copyFailed": "無法複製",
-      "content": "所有讓你好奇、感興趣的內容",
-      "saved": "都能即刻被收藏",
-      "organize": "接著，你可以依照自己的方式",
-      "space": "為它們建立分類，打造專屬於你的收藏空間"
+      "copyFailed": "無法複製"
+    },
+    "retrieve": {
+      "howToRetrieveBookmarks": "如何取回書籤？",
+      "signInViaEmail": "透過 Email 登入",
+      "noteWhichEmail": "需注意，當初使用哪一個 Email 發送連結進行儲存",
+      "mustUseSameEmail": "必須使用同一個 Email 登入後才能取回"
     },
     "contact": {
       "message": "如果你有任何想法歡迎與我們分享",

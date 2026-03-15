@@ -13,15 +13,17 @@
     "signedIn": "Signed in : {email}",
     "notSignedIn": "Not signed in.",
     "hero": {
-      "step": "Just one step",
+      "howToSaveBookmarks": "How to save bookmarks?",
       "sendToEmail": "Send any link via email to {email}",
       "copyLabel": "Copy email",
       "copied": "Copied to clipboard",
-      "copyFailed": "Failed to copy",
-      "content": "Everything that sparks your curiosity",
-      "saved": "gets saved instantly",
-      "organize": "Then organize your way",
-      "space": "with categories and a collection that’s yours"
+      "copyFailed": "Failed to copy"
+    },
+    "retrieve": {
+      "howToRetrieveBookmarks": "How to retrieve bookmarks?",
+      "signInViaEmail": "Sign in via Email",
+      "noteWhichEmail": "Note: whichever email you used to send links for saving",
+      "mustUseSameEmail": "you must sign in with the same email to retrieve them"
     },
     "contact": {
       "message": "If you have any ideas, we'd love to hear from you —",

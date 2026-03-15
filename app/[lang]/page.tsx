@@ -75,9 +75,11 @@ export default function HomePage() {
   }
 
   return (
-    <div className="w-full space-y-4 py-4 sm:py-6">
+    <div className="w-full space-y-14 py-4 sm:py-6">
       <section className="min-w-0 space-y-2 text-sm text-zinc-600 dark:text-zinc-400 sm:text-base">
-        <p>{t('home.hero.step')}</p>
+        <p className="text-lg font-bold sm:text-xl">
+          {t('home.hero.howToSaveBookmarks')}
+        </p>
         <p className="flex min-w-0 items-center gap-2">
           <span className="min-w-0 break-words">
             {t('home.hero.sendToEmail', { email: HERO_EMAIL })}
@@ -91,12 +93,16 @@ export default function HomePage() {
             <CopyIcon />
           </button>
         </p>
-        <p>{t('home.hero.content')}</p>
-        <p>{t('home.hero.saved')}</p>
-        <p>{t('home.hero.organize')}</p>
-        <p>{t('home.hero.space')}</p>
       </section>
-      <section className="fixed bottom-[50px] left-0 right-0 min-w-0 px-4 sm:px-6 lg:px-8">
+      <section className="min-w-0 space-y-2 text-sm text-zinc-600 dark:text-zinc-400 sm:text-base">
+        <p className="text-lg font-bold sm:text-xl">
+          {t('home.retrieve.howToRetrieveBookmarks')}
+        </p>
+        <p>{t('home.retrieve.signInViaEmail')}</p>
+        <p>{t('home.retrieve.noteWhichEmail')}</p>
+        <p>{t('home.retrieve.mustUseSameEmail')}</p>
+      </section>
+      <section className="fixed bottom-[100px] left-0 right-0 min-w-0 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl space-y-2 rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-700 dark:bg-zinc-900">
           <p className="min-w-0 text-sm text-zinc-600 dark:text-zinc-400 sm:text-base">
             {t('home.contact.message')}
