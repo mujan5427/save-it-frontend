@@ -11,7 +11,18 @@
   "home": {
     "loading": "Loading…",
     "signedIn": "Signed in : {email}",
-    "notSignedIn": "Not signed in."
+    "notSignedIn": "Not signed in.",
+    "hero": {
+      "step": "Just one step",
+      "sendToEmail": "Send any link via email to {email}",
+      "copyLabel": "Copy email",
+      "copied": "Copied to clipboard",
+      "copyFailed": "Failed to copy",
+      "content": "Everything that sparks your curiosity",
+      "saved": "gets saved instantly",
+      "organize": "Then organize your way",
+      "space": "with categories and a collection that’s yours"
+    }
   },
   "login": {
     "title": "Sign in",

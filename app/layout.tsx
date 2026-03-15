@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import Script from 'next/script';
 import { Suspense } from 'react';
+import { Toaster } from 'sonner';
 import './globals.css';
 import { Amplitude } from '@/amplitude';
 import { AuthProvider } from './providers';
@@ -55,6 +56,7 @@ export default function RootLayout({
       >
         <AuthProvider>
           <Amplitude />
+          <Toaster position="bottom-right" />
           <Suspense fallback={null}>
             <AuthUrlErrorHandler />
           </Suspense>
