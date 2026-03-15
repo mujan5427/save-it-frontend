@@ -22,6 +22,10 @@
       "saved": "gets saved instantly",
       "organize": "Then organize your way",
       "space": "with categories and a collection that’s yours"
+    },
+    "contact": {
+      "message": "If you have any ideas, we'd love to hear from you —",
+      "copyLabel": "Copy contact email"
     }
   },
   "login": {
