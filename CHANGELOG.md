@@ -1,3 +1,10 @@
+# [1.24.0](https://github.com/mujan5427/save-it-frontend/compare/v1.23.0...v1.24.0) (2026-03-15)
+
+
+### Features
+
+* **homepage:** update bookmark saving and retrieval instructions ([5919231](https://github.com/mujan5427/save-it-frontend/commit/59192315090c0131f8b713382270dfac18d06782))
+
 # [1.23.0](https://github.com/mujan5427/save-it-frontend/compare/v1.22.0...v1.23.0) (2026-03-15)
 
 
