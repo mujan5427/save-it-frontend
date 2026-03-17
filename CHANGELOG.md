@@ -1,3 +1,10 @@
+## [1.24.1](https://github.com/mujan5427/save-it-frontend/compare/v1.24.0...v1.24.1) (2026-03-17)
+
+
+### Bug Fixes
+
+* **category-card:** increase font size for category name in bookmarks ([a46e278](https://github.com/mujan5427/save-it-frontend/commit/a46e27857f49019afc57254f5197e6f240508fa4))
+
 # [1.24.0](https://github.com/mujan5427/save-it-frontend/compare/v1.23.0...v1.24.0) (2026-03-15)
 
 
