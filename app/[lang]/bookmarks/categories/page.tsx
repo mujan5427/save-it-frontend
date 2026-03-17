@@ -515,7 +515,7 @@ function CategoryCard({
         }}
       >
         <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 p-2 shadow-sm transition hover:border-zinc-300 dark:border-white/10 dark:bg-zinc-800 dark:hover:border-white/20">
-          <span className="text-center text-sm font-medium text-zinc-900 dark:text-zinc-100">
+          <span className="text-center text-xl font-medium text-zinc-900 dark:text-zinc-100">
             {category.name}
           </span>
         </div>
