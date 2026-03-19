@@ -1,3 +1,10 @@
+# [1.26.0](https://github.com/mujan5427/save-it-frontend/compare/v1.25.0...v1.26.0) (2026-03-19)
+
+
+### Features
+
+* **Dockerfile:** add load-tests directory to Docker image ([40b3e40](https://github.com/mujan5427/save-it-frontend/commit/40b3e405d3dc3b4f41805115204ea82edc127ddf))
+
 # [1.25.0](https://github.com/mujan5427/save-it-frontend/compare/v1.24.1...v1.25.0) (2026-03-19)
 
 
