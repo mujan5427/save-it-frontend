@@ -1,3 +1,11 @@
+# [1.25.0](https://github.com/mujan5427/save-it-frontend/compare/v1.24.1...v1.25.0) (2026-03-19)
+
+
+### Features
+
+* add k6 load testing for internal API server ([6280bc6](https://github.com/mujan5427/save-it-frontend/commit/6280bc67fd2accafed4ec7d0fa22a7e017808bac))
+* **load-tests:** enhance k6 load testing script and Dockerfile ([672997a](https://github.com/mujan5427/save-it-frontend/commit/672997a6ead056a2fe548c237c7894c58b48b202))
+
 ## [1.24.1](https://github.com/mujan5427/save-it-frontend/compare/v1.24.0...v1.24.1) (2026-03-17)
 
 
