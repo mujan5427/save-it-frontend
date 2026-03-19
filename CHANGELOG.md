@@ -1,3 +1,10 @@
+# [1.27.0](https://github.com/mujan5427/save-it-frontend/compare/v1.26.1...v1.27.0) (2026-03-19)
+
+
+### Features
+
+* **api-load-test:** add Bearer token support for authenticated API requests ([f49e06f](https://github.com/mujan5427/save-it-frontend/commit/f49e06f28f18b030b0bcbe9d0e917a918bfb4aeb))
+
 ## [1.26.1](https://github.com/mujan5427/save-it-frontend/compare/v1.26.0...v1.26.1) (2026-03-19)
 
 
