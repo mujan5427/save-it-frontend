@@ -1,3 +1,10 @@
+# [1.28.0](https://github.com/mujan5427/save-it-frontend/compare/v1.27.0...v1.28.0) (2026-03-19)
+
+
+### Features
+
+* **api-load-test:** enhance metrics and thresholds for load testing ([d2d47b1](https://github.com/mujan5427/save-it-frontend/commit/d2d47b1004d8f642defc6d5ec6394dbbcccd0b11))
+
 # [1.27.0](https://github.com/mujan5427/save-it-frontend/compare/v1.26.1...v1.27.0) (2026-03-19)
 
 
