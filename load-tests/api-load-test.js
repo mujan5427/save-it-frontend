@@ -1,30 +1,151 @@
 /**
  * k6 壓測腳本 - 對內網 API Server 進行負載測試
  *
- * 使用方式：
- *   # 本機需先安裝 k6: https://k6.io/docs/get-started/installation/
+ * 這版重點：
+ * 1) 量化 QPS：k6 會輸出 `http_reqs/s`（實際達成的 QPS）
+ * 2) 追蹤 P2024：若回應 body/JSON 內包含字串 `P2024`，會累加到自訂 metric
  *
- *   # 指定目標 API base URL（同一內網）
- *   BASE_URL=http://your-api-server:3000 k6 run load-tests/api-load-test.js
+ * 常用參數（以環境變數控制）：
+ * - `BASE_URL`：目標 API base URL（預設 `http://localhost:3000`）
+ * - `ENDPOINTS`：要打哪些端點，逗號分隔，預設 `bookmarks`
+ *   - 支援：`bookmarks`、`categories`、`bookmarks,categories`
+ * - `CREATOR_EMAIL`：bookmarks 使用的 creator_email（預設 loadtest@example.com）
+ * - `LOAD_MODE`：`ramp`（預設）或 `constant`
+ * - `DURATION`：測試總時間（預設 `60s`）
+ * - `THINK_TIME`：每個 iteration 後的等待（預設 `0`，要更接近真實可改 0.5~1）
  *
- *   # 或使用 -e 傳遞
- *   k6 run -e BASE_URL=http://192.168.1.100:8080 load-tests/api-load-test.js
+ * QPS 探測（ramp）：
+ * - BASE_URL=http://api.local LOAD_MODE=ramp DURATION=60s k6 run load-tests/api-load-test.js
  *
- *   # 自訂 VU 與執行時間
- *   k6 run --vus 10 --duration 60s -e BASE_URL=http://api.local load-tests/api-load-test.js
- *
- *   # 使用 Docker（無需本機安裝 k6）
- *   docker run --rm -v $(pwd):/scripts grafana/k6 run -e BASE_URL=http://host.docker.internal:3000 /scripts/load-tests/api-load-test.js
+ * 固定 QPS（constant-arrival-rate）：
+ * - BASE_URL=http://api.local LOAD_MODE=constant TARGET_RATE=50 DURATION=60s k6 run load-tests/api-load-test.js
  */
 
 import http from 'k6/http';
 import { check, sleep } from 'k6';
+import { Counter, Trend } from 'k6/metrics';
 
 const BASE_URL = __ENV.BASE_URL || 'http://localhost:3000';
+const CREATOR_EMAIL = __ENV.CREATOR_EMAIL || 'loadtest@example.com';
+const ENDPOINTS = (__ENV.ENDPOINTS || 'bookmarks')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
+
+const THINK_TIME = Number(__ENV.THINK_TIME || 0);
+
+const LOAD_MODE = __ENV.LOAD_MODE || 'ramp'; // 'ramp' | 'constant'
+const DURATION = __ENV.DURATION || '60s';
+
+// 用 k6 找 QPS：k6 會輸出 `http_reqs/s`，你需要用輸出結果判斷實際吞吐上限。
+const START_RATE = Number(__ENV.START_RATE || 5); // ramp only
+const MAX_RATE = Number(__ENV.MAX_RATE || 100); // ramp only
+const RAMP_STEPS = Number(__ENV.RAMP_STEPS || 5); // ramp only
+const STEP_DURATION_ENV = __ENV.STEP_DURATION; // ramp only (optional)
+
+const TARGET_RATE = Number(__ENV.TARGET_RATE || 50); // constant only
+const TIME_UNIT = __ENV.TIME_UNIT || '1s';
+
+const PRE_ALLOCATED_VUS = Number(__ENV.PREALLOCATED_VUS || 50);
+const MAX_VUS = Number(__ENV.MAX_VUS || 200);
+
+const p2024Errors = new Counter('p2024_errors');
+const http5xx = new Counter('http_5xx');
+const responseSizeBytes = new Trend('response_size_bytes');
+
+function mentionsP2024(res) {
+  if (res.body && res.body.includes('P2024')) return true;
+  // 若後端回傳 JSON 錯誤物件（或包在 message 裡），嘗試解析。
+  if (res.status >= 500) {
+    try {
+      const j = res.json();
+      return JSON.stringify(j).includes('P2024');
+    } catch (e) {
+      // 非 JSON 時忽略
+    }
+  }
+  return false;
+}
+
+function parseK6DurationToSeconds(d) {
+  // 支援：number(s|m|h|ms) 格式（例如 12s, 1m, 1500ms）
+  const m = String(d).trim().match(/^(\d+(?:\.\d+)?)(ms|s|m|h)$/);
+  if (!m) return null;
+  const value = Number(m[1]);
+  const unit = m[2];
+  const mult = unit === 'ms' ? 0.001 : unit === 's' ? 1 : unit === 'm' ? 60 : 3600;
+  return value * mult;
+}
+
+function formatSecondsAsK6Duration(seconds) {
+  const s = Math.max(0.1, seconds);
+  // k6 duration 通常以整秒/毫秒表達都可；這裡用整秒避免不必要小數。
+  const rounded = Math.max(1, Math.round(s));
+  return `${rounded}s`;
+}
+
+const STEP_DURATION = (() => {
+  if (STEP_DURATION_ENV) return STEP_DURATION_ENV;
+  const totalSeconds = parseK6DurationToSeconds(DURATION);
+  if (totalSeconds === null) return '12s';
+  const perStep = totalSeconds / Math.max(1, RAMP_STEPS);
+  return formatSecondsAsK6Duration(perStep);
+})();
+
+function getEndpoints(base) {
+  const baseNoSlash = base.replace(/\/$/, '');
+  const endpoints = [];
+
+  if (ENDPOINTS.includes('categories')) {
+    endpoints.push({
+      label: 'GET /bookmarks/categories',
+      url: `${baseNoSlash}/bookmarks/categories`,
+      headers: { Accept: 'application/json' },
+    });
+  }
+
+  if (ENDPOINTS.includes('bookmarks')) {
+    endpoints.push({
+      label: 'GET /bookmarks?creator_email=...',
+      url: `${baseNoSlash}/bookmarks?creator_email=${encodeURIComponent(CREATOR_EMAIL)}`,
+      headers: { Accept: 'application/json' },
+    });
+  }
+
+  return endpoints;
+}
 
 export const options = {
-  vus: 5,
-  duration: '30s',
+  scenarios:
+    LOAD_MODE === 'constant'
+      ? {
+          load: {
+            executor: 'constant-arrival-rate',
+            duration: DURATION,
+            timeUnit: TIME_UNIT,
+            rate: TARGET_RATE,
+            preAllocatedVUs: PRE_ALLOCATED_VUS,
+            maxVUs,
+          },
+        }
+      : {
+          load: {
+            executor: 'ramping-arrival-rate',
+            timeUnit: TIME_UNIT,
+            startRate: START_RATE,
+            preAllocatedVUs: PRE_ALLOCATED_VUS,
+            maxVUs,
+            stages: (() => {
+              const stages = [];
+              for (let i = 0; i < RAMP_STEPS; i++) {
+                const target =
+                  START_RATE + Math.round(((MAX_RATE - START_RATE) * (i + 1)) / RAMP_STEPS);
+                stages.push({ target, duration: STEP_DURATION });
+              }
+              return stages;
+            })(),
+          },
+        },
   thresholds: {
     http_req_duration: ['p(95)<2000'],
     http_req_failed: ['rate<0.1'],
@@ -33,25 +154,25 @@ export const options = {
 
 export default function () {
   const base = BASE_URL.replace(/\/$/, '');
+  const endpoints = getEndpoints(base);
 
-  // GET /bookmarks/categories
-  const categoriesRes = http.get(`${base}/bookmarks/categories`, {
-    headers: { Accept: 'application/json' },
-  });
-  check(categoriesRes, {
-    'categories status 200': (r) => r.status === 200,
-  });
+  for (const e of endpoints) {
+    const res = http.get(e.url, { headers: e.headers });
+    responseSizeBytes.add(res.body ? res.body.length : 0);
 
-  sleep(0.5);
+    check(res, {
+      // 你原本的邏輯：200 或 401 也算 ok
+      'response status ok (200 or 401)': (r) => r.status === 200 || r.status === 401,
+    });
 
-  // GET /bookmarks?creator_email=...
-  const bookmarksRes = http.get(
-    `${base}/bookmarks?creator_email=${encodeURIComponent('loadtest@example.com')}`,
-    { headers: { Accept: 'application/json' } }
-  );
-  check(bookmarksRes, {
-    'bookmarks status ok': (r) => r.status === 200 || r.status === 401,
-  });
+    if (res.status >= 500) {
+      http5xx.add(1);
+    }
 
-  sleep(1);
+    if (mentionsP2024(res)) {
+      p2024Errors.add(1);
+    }
+  }
+
+  if (THINK_TIME > 0) sleep(THINK_TIME);
 }

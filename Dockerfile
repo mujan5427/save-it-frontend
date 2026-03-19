@@ -26,11 +26,18 @@ RUN pnpm run build
 # Production stage: serve static export (no SSR)
 FROM node:20-bookworm-slim
 
-RUN apt-get update -y && apt-get install -y --no-install-recommends \
+RUN apt-get update && apt-get install -y --no-install-recommends \
+  ca-certificates \
   curl \
   dnsutils \
+  gnupg \
   netcat-openbsd \
   vim \
+  && rm -rf /var/lib/apt/lists/* \
+  && curl -fsSL https://dl.k6.io/key.gpg | gpg --dearmor -o /usr/share/keyrings/k6-archive-keyring.gpg \
+  && echo "deb [signed-by=/usr/share/keyrings/k6-archive-keyring.gpg] https://dl.k6.io/deb stable main" > /etc/apt/sources.list.d/k6.list \
+  && apt-get update \
+  && apt-get install -y --no-install-recommends k6 \
   && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
