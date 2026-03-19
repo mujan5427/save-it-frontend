@@ -125,7 +125,7 @@ export const options = {
             timeUnit: TIME_UNIT,
             rate: TARGET_RATE,
             preAllocatedVUs: PRE_ALLOCATED_VUS,
-            maxVUs,
+            maxVUs: MAX_VUS,
           },
         }
       : {
@@ -134,7 +134,7 @@ export const options = {
             timeUnit: TIME_UNIT,
             startRate: START_RATE,
             preAllocatedVUs: PRE_ALLOCATED_VUS,
-            maxVUs,
+            maxVUs: MAX_VUS,
             stages: (() => {
               const stages = [];
               for (let i = 0; i < RAMP_STEPS; i++) {
