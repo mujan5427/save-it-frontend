@@ -27,7 +27,7 @@
 
 import http from 'k6/http';
 import { check, sleep } from 'k6';
-import { Counter, Trend } from 'k6/metrics';
+import { Counter, Rate, Trend } from 'k6/metrics';
 
 const BASE_URL = __ENV.BASE_URL || 'http://localhost:3000';
 const ACCESS_TOKEN = __ENV.K6_ACCESS_TOKEN || '';
@@ -56,6 +56,7 @@ const MAX_VUS = Number(__ENV.MAX_VUS || 200);
 
 const p2024Errors = new Counter('p2024_errors');
 const http5xx = new Counter('http_5xx');
+const http401 = new Rate('http_401');
 const responseSizeBytes = new Trend('response_size_bytes');
 
 function mentionsP2024(res) {
@@ -74,11 +75,14 @@ function mentionsP2024(res) {
 
 function parseK6DurationToSeconds(d) {
   // 支援：number(s|m|h|ms) 格式（例如 12s, 1m, 1500ms）
-  const m = String(d).trim().match(/^(\d+(?:\.\d+)?)(ms|s|m|h)$/);
+  const m = String(d)
+    .trim()
+    .match(/^(\d+(?:\.\d+)?)(ms|s|m|h)$/);
   if (!m) return null;
   const value = Number(m[1]);
   const unit = m[2];
-  const mult = unit === 'ms' ? 0.001 : unit === 's' ? 1 : unit === 'm' ? 60 : 3600;
+  const mult =
+    unit === 'ms' ? 0.001 : unit === 's' ? 1 : unit === 'm' ? 60 : 3600;
   return value * mult;
 }
 
@@ -144,7 +148,8 @@ export const options = {
               const stages = [];
               for (let i = 0; i < RAMP_STEPS; i++) {
                 const target =
-                  START_RATE + Math.round(((MAX_RATE - START_RATE) * (i + 1)) / RAMP_STEPS);
+                  START_RATE +
+                  Math.round(((MAX_RATE - START_RATE) * (i + 1)) / RAMP_STEPS);
                 stages.push({ target, duration: STEP_DURATION });
               }
               return stages;
@@ -152,8 +157,12 @@ export const options = {
           },
         },
   thresholds: {
-    http_req_duration: ['p(95)<2000'],
+    http_req_duration: ['p(95)<400'],
     http_req_failed: ['rate<0.1'],
+    // 禁止 401：只要出現任何 401，就讓測試失敗
+    http_401: ['rate==0'],
+    // 同步確保 check 成功率必須是 100%（避免漏掉任何非預期狀態）
+    'checks{check:"response status ok (200)"}': ['rate==1'],
   },
 };
 
@@ -173,9 +182,11 @@ export default function () {
     const res = http.get(e.url, { headers: { ...e.headers, ...authHeaders } });
     responseSizeBytes.add(res.body ? res.body.length : 0);
 
+    // 401 禁止：用 Rate metric 統計是否出現
+    http401.add(res.status === 401);
+
     check(res, {
-      // 你原本的邏輯：200 或 401 也算 ok
-      'response status ok (200 or 401)': (r) => r.status === 200 || r.status === 401,
+      'response status ok (200)': (r) => r.status === 200,
     });
 
     if (res.status >= 500) {
