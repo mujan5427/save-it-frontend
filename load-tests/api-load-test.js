@@ -19,6 +19,10 @@
  *
  * 固定 QPS（constant-arrival-rate）：
  * - BASE_URL=http://api.local LOAD_MODE=constant TARGET_RATE=50 DURATION=60s k6 run load-tests/api-load-test.js
+ *
+ * 帶 Token（Bearer）：
+ * - 需要驗證的 API 請設定 `K6_ACCESS_TOKEN=your-jwt-token`
+ * - 未設定時會跳過需驗證的請求
  */
 
 import http from 'k6/http';
@@ -26,6 +30,7 @@ import { check, sleep } from 'k6';
 import { Counter, Trend } from 'k6/metrics';
 
 const BASE_URL = __ENV.BASE_URL || 'http://localhost:3000';
+const ACCESS_TOKEN = __ENV.K6_ACCESS_TOKEN || '';
 const CREATOR_EMAIL = __ENV.CREATOR_EMAIL || 'loadtest@example.com';
 const ENDPOINTS = (__ENV.ENDPOINTS || 'bookmarks')
   .split(',')
@@ -153,11 +158,19 @@ export const options = {
 };
 
 export default function () {
+  if (!ACCESS_TOKEN) {
+    console.warn('K6_ACCESS_TOKEN 未設定，跳過需驗證的請求');
+    return;
+  }
+
   const base = BASE_URL.replace(/\/$/, '');
   const endpoints = getEndpoints(base);
+  const authHeaders = {
+    Authorization: `Bearer ${ACCESS_TOKEN}`,
+  };
 
   for (const e of endpoints) {
-    const res = http.get(e.url, { headers: e.headers });
+    const res = http.get(e.url, { headers: { ...e.headers, ...authHeaders } });
     responseSizeBytes.add(res.body ? res.body.length : 0);
 
     check(res, {
