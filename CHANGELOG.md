@@ -1,3 +1,10 @@
+## [1.26.1](https://github.com/mujan5427/save-it-frontend/compare/v1.26.0...v1.26.1) (2026-03-19)
+
+
+### Bug Fixes
+
+* **api-load-test:** update maxVUs variable assignment for clarity ([765d8ad](https://github.com/mujan5427/save-it-frontend/commit/765d8ad5f1fd83d787755153a6bd4e312d95f244))
+
 # [1.26.0](https://github.com/mujan5427/save-it-frontend/compare/v1.25.0...v1.26.0) (2026-03-19)
 
 
