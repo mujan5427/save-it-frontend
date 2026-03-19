@@ -10,7 +10,9 @@
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,css,md}\"",
     "release": "semantic-release",
-    "release:dry-run": "semantic-release --dry-run"
+    "release:dry-run": "semantic-release --dry-run",
+    "load-test": "k6 run load-tests/api-load-test.js",
+    "load-test:auth": "k6 run load-tests/api-load-test-with-auth.js"
   },
   "dependencies": {
     "@amplitude/unified": "^1.0.2",
