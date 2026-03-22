@@ -20,7 +20,7 @@ function useBookmarksList(userEmail: string | null) {
     if (!userEmail) return;
     setLoading(true);
     setError(null);
-    fetchBookmarks(userEmail)
+    fetchBookmarks()
       .then(setList)
       .catch((e) => setError(e instanceof Error ? e.message : t('bookmarks.loadFailed')))
       .finally(() => setLoading(false));
@@ -167,7 +167,6 @@ export default function BookmarksPage() {
                 renderActions={(bookmark) => (
                   <BookmarkRowActions
                     bookmark={bookmark}
-                    creatorEmail={email!}
                     onEdited={reload}
                     onDeleted={reload}
                     onCategoryChange={reload}
@@ -184,9 +183,8 @@ export default function BookmarksPage() {
         <BatchDeleteBar
           count={selectedIds.size}
           onConfirm={async () => {
-            if (!email) return;
             const { deleteBookmarks } = await import('@/utils/bookmarks');
-            await deleteBookmarks(Array.from(selectedIds), email);
+            await deleteBookmarks(Array.from(selectedIds));
             setSelectedIds(new Set());
             setSelectMode(false);
             reload();

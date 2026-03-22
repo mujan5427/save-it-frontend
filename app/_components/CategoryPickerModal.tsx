@@ -8,7 +8,6 @@ import { useTranslations } from '../[lang]/I18nProvider';
 export interface CategoryPickerModalProps {
   bookmarkId: string;
   currentCategoryId: string | null;
-  creatorEmail: string;
   onClose: () => void;
   onAssigned: () => void;
 }
@@ -16,7 +15,6 @@ export interface CategoryPickerModalProps {
 export function CategoryPickerModal({
   bookmarkId,
   currentCategoryId,
-  creatorEmail,
   onClose,
   onAssigned,
 }: CategoryPickerModalProps) {
@@ -36,7 +34,7 @@ export function CategoryPickerModal({
   async function assign(categoryId: string | null) {
     setAssigning(true);
     try {
-      await assignBookmarkToCategory(bookmarkId, creatorEmail, categoryId);
+      await assignBookmarkToCategory(bookmarkId, categoryId);
       onAssigned();
     } finally {
       setAssigning(false);

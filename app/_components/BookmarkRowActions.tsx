@@ -26,7 +26,6 @@ function useIsDesktop() {
 
 export interface BookmarkRowActionsProps {
   bookmark: Bookmark;
-  creatorEmail: string;
   onEdited: () => void;
   onDeleted: () => void;
   onCategoryChange: () => void;
@@ -76,7 +75,6 @@ function ActionMenuContent({
 
 export function BookmarkRowActions({
   bookmark,
-  creatorEmail,
   onEdited,
   onDeleted,
   onCategoryChange,
@@ -113,7 +111,7 @@ export function BookmarkRowActions({
   const confirmDelete = async () => {
     setDeleting(true);
     try {
-      await deleteBookmarks([bookmark.id], creatorEmail);
+      await deleteBookmarks([bookmark.id]);
       setDeleteConfirmOpen(false);
       onDeleted();
     } finally {
@@ -179,7 +177,6 @@ export function BookmarkRowActions({
       {editOpen ? (
         <EditBookmarkModal
           bookmark={bookmark}
-          creatorEmail={creatorEmail}
           onClose={() => setEditOpen(false)}
           onSaved={() => {
             setEditOpen(false);
@@ -191,7 +188,6 @@ export function BookmarkRowActions({
         <CategoryPickerModal
           bookmarkId={bookmark.id}
           currentCategoryId={bookmark.category_id ?? null}
-          creatorEmail={creatorEmail}
           onClose={() => setCategoryPickerOpen(false)}
           onAssigned={() => {
             setCategoryPickerOpen(false);

@@ -70,7 +70,7 @@ function CategoriesPageContent() {
     if (!email) return;
     setLoading(true);
     if (categoryId) {
-      fetchBookmarksByCategory(categoryId, email)
+      fetchBookmarksByCategory(categoryId)
         .then((bms) => setBookmarks(bms))
         .finally(() => setLoading(false));
     } else {
@@ -244,7 +244,6 @@ function CategoriesPageContent() {
                   renderActions={(bookmark) => (
                     <BookmarkRowActions
                       bookmark={bookmark}
-                      creatorEmail={email!}
                       onEdited={reload}
                       onDeleted={reload}
                       onCategoryChange={reload}
@@ -260,9 +259,8 @@ function CategoriesPageContent() {
           <BatchDeleteBookmarksBar
             count={selectedBookmarkIds.size}
             onConfirm={async () => {
-              if (!email) return;
               const { deleteBookmarks } = await import('@/utils/bookmarks');
-              await deleteBookmarks(Array.from(selectedBookmarkIds), email);
+              await deleteBookmarks(Array.from(selectedBookmarkIds));
               setSelectedBookmarkIds(new Set());
               setBookmarkSelectMode(false);
               reload();

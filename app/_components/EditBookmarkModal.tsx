@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import type { Bookmark } from '@/types/bookmark';
 import { updateBookmarkCustom, uploadImage } from '@/utils/bookmarks';
+import { useAuth } from '../providers';
 import { useTranslations } from '../[lang]/I18nProvider';
 
 const cdnBase = (process.env.NEXT_PUBLIC_CDN_URL ?? '').replace(/\/$/, '');
@@ -25,17 +26,16 @@ function bookmarkImageSrcForPreview(b: Bookmark): string {
 
 export interface EditBookmarkModalProps {
   bookmark: Bookmark;
-  creatorEmail: string;
   onClose: () => void;
   onSaved: () => void;
 }
 
 export function EditBookmarkModal({
   bookmark,
-  creatorEmail,
   onClose,
   onSaved,
 }: EditBookmarkModalProps) {
+  const { user } = useAuth();
   const { t } = useTranslations();
   const [customTitle, setCustomTitle] = useState(
     bookmark.custom_title ?? bookmark.title ?? '',
@@ -66,10 +66,11 @@ export function EditBookmarkModal({
       let custom_cover_photo_url: string | null =
         bookmark.custom_cover_photo_url ?? null;
       if (imageFile) {
-        const url = await uploadImage(imageFile, creatorEmail);
+        if (!user) throw new Error(t('editBookmark.saveFailed'));
+        const url = await uploadImage(imageFile);
         custom_cover_photo_url = url;
       }
-      await updateBookmarkCustom(bookmark.id, creatorEmail, {
+      await updateBookmarkCustom(bookmark.id, {
         custom_title: customTitle.trim() || null,
         custom_cover_photo_url,
       });

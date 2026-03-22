@@ -9,7 +9,6 @@
  * - `BASE_URL`：目標 API base URL（預設 `http://localhost:3000`）
  * - `ENDPOINTS`：要打哪些端點，逗號分隔，預設 `bookmarks`
  *   - 支援：`bookmarks`、`categories`、`bookmarks,categories`
- * - `CREATOR_EMAIL`：bookmarks 使用的 creator_email（預設 loadtest@example.com）
  * - `LOAD_MODE`：`ramp`（預設）或 `constant`
  * - `DURATION`：測試總時間（預設 `60s`）
  * - `THINK_TIME`：每個 iteration 後的等待（預設 `0`，要更接近真實可改 0.5~1）
@@ -31,7 +30,6 @@ import { Counter, Rate, Trend } from 'k6/metrics';
 
 const BASE_URL = __ENV.BASE_URL || 'http://localhost:3000';
 const ACCESS_TOKEN = __ENV.K6_ACCESS_TOKEN || '';
-const CREATOR_EMAIL = __ENV.CREATOR_EMAIL || 'loadtest@example.com';
 const ENDPOINTS = (__ENV.ENDPOINTS || 'bookmarks')
   .split(',')
   .map((s) => s.trim())
@@ -115,8 +113,8 @@ function getEndpoints(base) {
 
   if (ENDPOINTS.includes('bookmarks')) {
     endpoints.push({
-      label: 'GET /bookmarks?creator_email=...',
-      url: `${baseNoSlash}/bookmarks?creator_email=${encodeURIComponent(CREATOR_EMAIL)}`,
+      label: 'GET /bookmarks',
+      url: `${baseNoSlash}/bookmarks`,
       headers: { Accept: 'application/json' },
     });
   }

@@ -34,10 +34,7 @@ export default function () {
     Authorization: `Bearer ${ACCESS_TOKEN}`,
   };
 
-  const res = http.get(
-    `${base}/bookmarks?creator_email=${encodeURIComponent('loadtest@example.com')}`,
-    { headers }
-  );
+  const res = http.get(`${base}/bookmarks`, { headers });
   check(res, {
     'bookmarks status 200': (r) => r.status === 200,
   });
