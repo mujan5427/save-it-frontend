@@ -1,3 +1,10 @@
+# [1.29.0](https://github.com/mujan5427/save-it-frontend/compare/v1.28.1...v1.29.0) (2026-03-23)
+
+
+### Features
+
+* **api-load-test:** add support for ramp stages configuration ([5514b4b](https://github.com/mujan5427/save-it-frontend/commit/5514b4b3df00e00acec86b2f94a06c2a57b82dfb))
+
 ## [1.28.1](https://github.com/mujan5427/save-it-frontend/compare/v1.28.0...v1.28.1) (2026-03-22)
 
 # [1.28.0](https://github.com/mujan5427/save-it-frontend/compare/v1.27.0...v1.28.0) (2026-03-19)
