@@ -11,6 +11,8 @@
  *   - 支援：`bookmarks`、`categories`、`bookmarks,categories`
  * - `LOAD_MODE`：`ramp`（預設）或 `constant`
  * - `DURATION`：測試總時間（預設 `60s`）
+ * - `STAGES`：僅 `ramp` 模式使用，格式 `duration:target` 逗號分隔
+ *   - 例：`30s:50,30s:100,30s:200,30s:300`
  * - `THINK_TIME`：每個 iteration 後的等待（預設 `0`，要更接近真實可改 0.5~1）
  *
  * QPS 探測（ramp）：
@@ -39,6 +41,7 @@ const THINK_TIME = Number(__ENV.THINK_TIME || 0);
 
 const LOAD_MODE = __ENV.LOAD_MODE || 'ramp'; // 'ramp' | 'constant'
 const DURATION = __ENV.DURATION || '60s';
+const STAGES_ENV = __ENV.STAGES; // ramp only, e.g. "30s:50,30s:100"
 
 // 用 k6 找 QPS：k6 會輸出 `http_reqs/s`，你需要用輸出結果判斷實際吞吐上限。
 const START_RATE = Number(__ENV.START_RATE || 5); // ramp only
@@ -91,12 +94,49 @@ function formatSecondsAsK6Duration(seconds) {
   return `${rounded}s`;
 }
 
+function parseStages(stagesEnv) {
+  if (!stagesEnv || !String(stagesEnv).trim()) return null;
+  const items = String(stagesEnv)
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  const parsed = [];
+  for (const item of items) {
+    const m = item.match(/^([^:]+):(\d+)$/);
+    if (!m) return null;
+    const duration = m[1].trim();
+    const target = Number(m[2]);
+    if (!duration || !Number.isFinite(target) || target < 0) return null;
+    parsed.push({ duration, target });
+  }
+  return parsed.length > 0 ? parsed : null;
+}
+
 const STEP_DURATION = (() => {
   if (STEP_DURATION_ENV) return STEP_DURATION_ENV;
   const totalSeconds = parseK6DurationToSeconds(DURATION);
   if (totalSeconds === null) return '12s';
   const perStep = totalSeconds / Math.max(1, RAMP_STEPS);
   return formatSecondsAsK6Duration(perStep);
+})();
+
+const RAMP_STAGES = (() => {
+  const fromEnv = parseStages(STAGES_ENV);
+  if (fromEnv) return fromEnv;
+  if (STAGES_ENV) {
+    console.warn(
+      `STAGES 格式錯誤（收到: "${STAGES_ENV}"），改用 START_RATE/MAX_RATE/RAMP_STEPS 自動產生`,
+    );
+  }
+  const stages = [];
+  for (let i = 0; i < RAMP_STEPS; i++) {
+    const target =
+      START_RATE +
+      Math.round(((MAX_RATE - START_RATE) * (i + 1)) / RAMP_STEPS);
+    stages.push({ target, duration: STEP_DURATION });
+  }
+  return stages;
 })();
 
 function getEndpoints(base) {
@@ -142,16 +182,7 @@ export const options = {
             startRate: START_RATE,
             preAllocatedVUs: PRE_ALLOCATED_VUS,
             maxVUs: MAX_VUS,
-            stages: (() => {
-              const stages = [];
-              for (let i = 0; i < RAMP_STEPS; i++) {
-                const target =
-                  START_RATE +
-                  Math.round(((MAX_RATE - START_RATE) * (i + 1)) / RAMP_STEPS);
-                stages.push({ target, duration: STEP_DURATION });
-              }
-              return stages;
-            })(),
+            stages: RAMP_STAGES,
           },
         },
   thresholds: {
