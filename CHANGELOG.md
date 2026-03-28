@@ -1,3 +1,10 @@
+# [1.31.0](https://github.com/mujan5427/save-it-frontend/compare/v1.30.0...v1.31.0) (2026-03-28)
+
+
+### Features
+
+* **notes:** enhance notes functionality with content URL visibility ([6321755](https://github.com/mujan5427/save-it-frontend/commit/63217557911110f1f000354064a29ef31df6c86e))
+
 # [1.30.0](https://github.com/mujan5427/save-it-frontend/compare/v1.29.0...v1.30.0) (2026-03-28)
 
 
