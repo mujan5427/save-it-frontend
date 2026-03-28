@@ -120,6 +120,7 @@
     "roleParticipant": "參與",
     "statusPending": "進行中",
     "statusCompleted": "已完成",
+    "contentUrlHidden": "達標完成後才會顯示連結。",
     "showIdentifier": "識別碼",
     "identifierModalTitle": "紙條識別碼",
     "identifierLabel": "對外識別碼（6 字元）",

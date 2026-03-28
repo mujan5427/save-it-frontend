@@ -1,12 +1,12 @@
 import { apiFetch } from './api';
-import type { Note } from '@/types/note';
+import type { Note, NoteListItem } from '@/types/note';
 
-export async function fetchNotes(): Promise<Note[]> {
+export async function fetchNotes(): Promise<NoteListItem[]> {
   const res = await apiFetch('/notes');
   if (!res.ok) throw new Error(`Failed to load notes (${res.status})`);
   const json = (await res.json()) as unknown;
   if (!Array.isArray(json)) throw new Error('Invalid notes response');
-  return json as Note[];
+  return json as NoteListItem[];
 }
 
 export async function createNote(body: {

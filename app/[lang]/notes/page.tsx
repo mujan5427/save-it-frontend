@@ -2,7 +2,7 @@
 
 import { useAuth } from '../../providers';
 import { fetchNotes } from '@/utils/notes';
-import type { Note } from '@/types/note';
+import type { Note, NoteListItem } from '@/types/note';
 import { useEffect, useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -11,7 +11,7 @@ import { NoteIdentifierModal } from '../../_components/NoteIdentifierModal';
 
 function useNotesList(userEmail: string | null) {
   const { t } = useTranslations();
-  const [list, setList] = useState<Note[] | null>(null);
+  const [list, setList] = useState<NoteListItem[] | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -41,7 +41,7 @@ export default function NotesPage() {
   const { user, isLoading: authLoading } = useAuth();
   const email = user?.email ?? null;
   const { list, loading, error } = useNotesList(email);
-  const [modalNote, setModalNote] = useState<Note | null>(null);
+  const [modalNote, setModalNote] = useState<NoteListItem | null>(null);
 
   useEffect(() => {
     if (authLoading) return;
@@ -125,14 +125,20 @@ export default function NotesPage() {
                           : t('notes.statusPending')}
                       </span>
                     </div>
-                    <a
-                      href={note.content_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block break-all text-sm text-zinc-800 underline decoration-zinc-300 underline-offset-2 hover:text-zinc-950 dark:text-zinc-200 dark:decoration-zinc-600 dark:hover:text-white"
-                    >
-                      {note.content_url}
-                    </a>
+                    {note.content_url ? (
+                      <a
+                        href={note.content_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block break-all text-sm text-zinc-800 underline decoration-zinc-300 underline-offset-2 hover:text-zinc-950 dark:text-zinc-200 dark:decoration-zinc-600 dark:hover:text-white"
+                      >
+                        {note.content_url}
+                      </a>
+                    ) : (
+                      <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                        {t('notes.contentUrlHidden')}
+                      </p>
+                    )}
                   </div>
                   <button
                     type="button"

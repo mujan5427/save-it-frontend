@@ -120,6 +120,7 @@
     "roleParticipant": "Participant",
     "statusPending": "Pending",
     "statusCompleted": "Completed",
+    "contentUrlHidden": "Link hidden until the note is completed.",
     "showIdentifier": "Identifier",
     "identifierModalTitle": "Note identifier",
     "identifierLabel": "Public code (6 characters)",
