@@ -1,3 +1,10 @@
+# [1.30.0](https://github.com/mujan5427/save-it-frontend/compare/v1.29.0...v1.30.0) (2026-03-28)
+
+
+### Features
+
+* **notes:** implement notes feature with CRUD operations and UI integration ([cf52a39](https://github.com/mujan5427/save-it-frontend/commit/cf52a3943daa5d8326488da1d4036829c5b23dd0))
+
 # [1.29.0](https://github.com/mujan5427/save-it-frontend/compare/v1.28.1...v1.29.0) (2026-03-23)
 
 
