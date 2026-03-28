@@ -57,6 +57,7 @@
   "header": {
     "appName": "Save It",
     "bookmarks": "書籤",
+    "notesLink": "紙條列表",
     "categories": "分類",
     "notSignedIn": "未登入",
     "logout": "登出",
@@ -109,9 +110,27 @@
     "categoryNameLabel": "分類名稱",
     "nameLabel": "名稱"
   },
+  "notes": {
+    "title": "紙條列表",
+    "emptyList": "尚無紙條。從書籤選單建立紙條後會顯示在這裡。",
+    "loading": "載入中…",
+    "loadFailed": "載入失敗",
+    "backToHome": "返回首頁",
+    "roleCreated": "建立",
+    "roleParticipant": "參與",
+    "statusPending": "進行中",
+    "statusCompleted": "已完成",
+    "showIdentifier": "識別碼",
+    "identifierModalTitle": "紙條識別碼",
+    "identifierLabel": "對外識別碼（6 字元）",
+    "closeModal": "關閉",
+    "createNoteFailed": "無法建立紙條",
+    "creating": "建立中…"
+  },
   "bookmarkRow": {
     "edit": "編輯",
     "addToCategory": "加入分類",
+    "addToNote": "加入紙條",
     "delete": "刪除",
     "confirmDeleteBookmark": "確定要刪除此書籤？",
     "savedAt": "儲存於 {date}",

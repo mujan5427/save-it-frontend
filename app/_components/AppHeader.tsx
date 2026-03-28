@@ -79,6 +79,12 @@ export function AppHeader() {
               >
                 {t('header.categories')}
               </Link>
+              <Link
+                href={`/${locale}/notes`}
+                className="shrink-0 rounded-md px-2 py-1.5 text-sm font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-zinc-50"
+              >
+                {t('header.notesLink')}
+              </Link>
             </>
           )}
         </div>

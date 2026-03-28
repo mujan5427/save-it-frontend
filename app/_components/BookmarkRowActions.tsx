@@ -4,8 +4,10 @@ import { useEffect, useState } from 'react';
 import { Sheet } from 'react-modal-sheet';
 import type { Bookmark } from '@/types/bookmark';
 import { deleteBookmarks } from '@/utils/bookmarks';
+import { createNote } from '@/utils/notes';
 import { EditBookmarkModal } from './EditBookmarkModal';
 import { CategoryPickerModal } from './CategoryPickerModal';
+import { NoteIdentifierModal } from './NoteIdentifierModal';
 import { useTranslations } from '../[lang]/I18nProvider';
 
 const DESKTOP_BREAKPOINT_PX = 1024;
@@ -36,10 +38,12 @@ export interface BookmarkRowActionsProps {
 function ActionMenuContent({
   onEdit,
   onCategory,
+  onAddToNote,
   onDelete,
 }: {
   onEdit: () => void;
   onCategory: () => void;
+  onAddToNote: () => void;
   onDelete: () => void;
 }) {
   const { t } = useTranslations();
@@ -60,6 +64,14 @@ function ActionMenuContent({
         className="w-full px-3 py-2 text-left text-sm hover:bg-zinc-100 dark:hover:bg-white/10"
       >
         {t('bookmarkRow.addToCategory')}
+      </button>
+      <button
+        type="button"
+        role="menuitem"
+        onClick={onAddToNote}
+        className="w-full px-3 py-2 text-left text-sm hover:bg-zinc-100 dark:hover:bg-white/10"
+      >
+        {t('bookmarkRow.addToNote')}
       </button>
       <button
         type="button"
@@ -85,7 +97,13 @@ export function BookmarkRowActions({
   const [categoryPickerOpen, setCategoryPickerOpen] = useState(false);
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [creatingNote, setCreatingNote] = useState(false);
+  const [noteCreated, setNoteCreated] = useState<{ identifier: string } | null>(
+    null,
+  );
+  const [noteCreateError, setNoteCreateError] = useState<string | null>(null);
   const isDesktop = useIsDesktop();
+  const { t } = useTranslations();
 
   if (disabled) return null;
 
@@ -101,11 +119,27 @@ export function BookmarkRowActions({
     setCategoryPickerOpen(true);
   };
 
-  const { t } = useTranslations();
-
   const handleDelete = () => {
     closeMenu();
     setDeleteConfirmOpen(true);
+  };
+
+  const handleAddToNote = () => {
+    closeMenu();
+    setNoteCreateError(null);
+    setCreatingNote(true);
+    createNote({ content_url: bookmark.url })
+      .then((note) => {
+        setNoteCreated({ identifier: note.identifier });
+      })
+      .catch((e) => {
+        setNoteCreateError(
+          e instanceof Error ? e.message : t('notes.createNoteFailed'),
+        );
+      })
+      .finally(() => {
+        setCreatingNote(false);
+      });
   };
 
   const confirmDelete = async () => {
@@ -150,6 +184,7 @@ export function BookmarkRowActions({
                 <ActionMenuContent
                   onEdit={handleEdit}
                   onCategory={handleCategory}
+                  onAddToNote={handleAddToNote}
                   onDelete={handleDelete}
                 />
               </div>
@@ -164,6 +199,7 @@ export function BookmarkRowActions({
                   <ActionMenuContent
                     onEdit={handleEdit}
                     onCategory={handleCategory}
+                    onAddToNote={handleAddToNote}
                     onDelete={handleDelete}
                   />
                 </div>
@@ -173,6 +209,14 @@ export function BookmarkRowActions({
           </Sheet>
         )}
       </div>
+
+      {creatingNote ? (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/30">
+          <p className="rounded-lg border border-zinc-200 bg-white px-4 py-3 text-sm shadow-lg dark:border-white/10 dark:bg-zinc-900">
+            {t('notes.creating')}
+          </p>
+        </div>
+      ) : null}
 
       {editOpen ? (
         <EditBookmarkModal
@@ -194,6 +238,35 @@ export function BookmarkRowActions({
             onCategoryChange();
           }}
         />
+      ) : null}
+      {noteCreated ? (
+        <NoteIdentifierModal
+          identifier={noteCreated.identifier}
+          onClose={() => setNoteCreated(null)}
+        />
+      ) : null}
+      {noteCreateError ? (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div
+            className="absolute inset-0 bg-black/50"
+            aria-hidden
+            onClick={() => setNoteCreateError(null)}
+          />
+          <div className="relative w-full max-w-sm rounded-2xl border border-zinc-200 bg-white p-6 shadow-xl dark:border-white/10 dark:bg-zinc-900">
+            <p className="mb-4 text-sm text-red-600 dark:text-red-400">
+              {noteCreateError}
+            </p>
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => setNoteCreateError(null)}
+                className="rounded-lg border border-zinc-200 px-4 py-2 text-sm dark:border-white/10"
+              >
+                {t('common.confirm')}
+              </button>
+            </div>
+          </div>
+        </div>
       ) : null}
       {deleteConfirmOpen ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">

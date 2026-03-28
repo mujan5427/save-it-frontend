@@ -57,6 +57,7 @@
   "header": {
     "appName": "Save It",
     "bookmarks": "Bookmarks",
+    "notesLink": "Notes",
     "categories": "Categories",
     "notSignedIn": "Not signed in",
     "logout": "Sign out",
@@ -109,9 +110,27 @@
     "categoryNameLabel": "Category name",
     "nameLabel": "Name"
   },
+  "notes": {
+    "title": "Notes",
+    "emptyList": "No notes yet. Create one from a bookmark’s menu to see it here.",
+    "loading": "Loading…",
+    "loadFailed": "Failed to load",
+    "backToHome": "Back to home",
+    "roleCreated": "Created",
+    "roleParticipant": "Participant",
+    "statusPending": "Pending",
+    "statusCompleted": "Completed",
+    "showIdentifier": "Identifier",
+    "identifierModalTitle": "Note identifier",
+    "identifierLabel": "Public code (6 characters)",
+    "closeModal": "Close",
+    "createNoteFailed": "Could not create note",
+    "creating": "Creating…"
+  },
   "bookmarkRow": {
     "edit": "Edit",
     "addToCategory": "Add to category",
+    "addToNote": "Add to note",
     "delete": "Delete",
     "confirmDeleteBookmark": "Delete this bookmark?",
     "savedAt": "Saved {date}",
