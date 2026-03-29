@@ -124,9 +124,14 @@
     "showIdentifier": "Identifier",
     "identifierModalTitle": "Note identifier",
     "identifierLabel": "Public code (6 characters)",
+    "copyIdentifierLabel": "Copy identifier",
     "closeModal": "Close",
     "createNoteFailed": "Could not create note",
-    "creating": "Creating…"
+    "creating": "Creating…",
+    "createNoteModalTitle": "Create note",
+    "thresholdLabel": "Participant threshold",
+    "thresholdRangeHint": "The link is shown to participants only after the specified number of participants is reached.",
+    "confirmCreateNote": "Create"
   },
   "bookmarkRow": {
     "edit": "Edit",

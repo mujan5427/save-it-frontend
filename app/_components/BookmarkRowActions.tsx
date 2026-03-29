@@ -8,6 +8,7 @@ import { createNote } from '@/utils/notes';
 import { EditBookmarkModal } from './EditBookmarkModal';
 import { CategoryPickerModal } from './CategoryPickerModal';
 import { NoteIdentifierModal } from './NoteIdentifierModal';
+import { CreateNoteThresholdModal } from './CreateNoteThresholdModal';
 import { useTranslations } from '../[lang]/I18nProvider';
 
 const DESKTOP_BREAKPOINT_PX = 1024;
@@ -102,6 +103,7 @@ export function BookmarkRowActions({
     null,
   );
   const [noteCreateError, setNoteCreateError] = useState<string | null>(null);
+  const [thresholdModalOpen, setThresholdModalOpen] = useState(false);
   const isDesktop = useIsDesktop();
   const { t } = useTranslations();
 
@@ -127,8 +129,13 @@ export function BookmarkRowActions({
   const handleAddToNote = () => {
     closeMenu();
     setNoteCreateError(null);
+    setThresholdModalOpen(true);
+  };
+
+  const confirmCreateNote = (threshold: number) => {
+    setThresholdModalOpen(false);
     setCreatingNote(true);
-    createNote({ content_url: bookmark.url })
+    createNote({ content_url: bookmark.url, threshold })
       .then((note) => {
         setNoteCreated({ identifier: note.identifier });
       })
@@ -239,6 +246,12 @@ export function BookmarkRowActions({
           }}
         />
       ) : null}
+      <CreateNoteThresholdModal
+        open={thresholdModalOpen}
+        initialThreshold={1}
+        onClose={() => setThresholdModalOpen(false)}
+        onConfirm={confirmCreateNote}
+      />
       {noteCreated ? (
         <NoteIdentifierModal
           identifier={noteCreated.identifier}
