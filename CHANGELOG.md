@@ -1,3 +1,10 @@
+# [1.33.0](https://github.com/mujan5427/save-it-frontend/compare/v1.32.0...v1.33.0) (2026-03-29)
+
+
+### Features
+
+* **notes:** add participant progress display in notes ([24d895e](https://github.com/mujan5427/save-it-frontend/commit/24d895e510f56ed20cc8e066f6c8a0cf9f082bef))
+
 # [1.32.0](https://github.com/mujan5427/save-it-frontend/compare/v1.31.0...v1.32.0) (2026-03-29)
 
 
