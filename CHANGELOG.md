@@ -1,3 +1,10 @@
+# [1.32.0](https://github.com/mujan5427/save-it-frontend/compare/v1.31.0...v1.32.0) (2026-03-29)
+
+
+### Features
+
+* **notes:** add participant threshold feature for note creation ([8283c8d](https://github.com/mujan5427/save-it-frontend/commit/8283c8d513f96420cb7e8579474554967b5b455c))
+
 # [1.31.0](https://github.com/mujan5427/save-it-frontend/compare/v1.30.0...v1.31.0) (2026-03-28)
 
 
