@@ -131,7 +131,8 @@
     "createNoteModalTitle": "Create note",
     "thresholdLabel": "Participant threshold",
     "thresholdRangeHint": "The link is shown to participants only after the specified number of participants is reached.",
-    "confirmCreateNote": "Create"
+    "confirmCreateNote": "Create",
+    "listParticipantProgress": "{current} of {threshold} participants"
   },
   "bookmarkRow": {
     "edit": "Edit",

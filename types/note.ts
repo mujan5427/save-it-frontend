@@ -16,4 +16,6 @@ export interface Note {
 /** GET /notes 列表：content_url 僅在 status 為 completed 時有值。 */
 export interface NoteListItem extends Omit<Note, 'content_url'> {
   content_url: string | null;
+  /** 目前參與者人數（不含建立者）。 */
+  participant_count: number;
 }

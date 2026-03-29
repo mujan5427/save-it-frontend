@@ -131,7 +131,8 @@
     "createNoteModalTitle": "建立紙條",
     "thresholdLabel": "達標人數門檻",
     "thresholdRangeHint": "達成指定參與者數後，連結才會對參與者顯示。",
-    "confirmCreateNote": "建立"
+    "confirmCreateNote": "建立",
+    "listParticipantProgress": "已參與 {current} 人／門檻 {threshold} 人"
   },
   "bookmarkRow": {
     "edit": "編輯",

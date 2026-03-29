@@ -2,7 +2,7 @@
 
 import { useAuth } from '../../providers';
 import { fetchNotes } from '@/utils/notes';
-import type { Note, NoteListItem } from '@/types/note';
+import type { NoteListItem } from '@/types/note';
 import { useEffect, useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -125,6 +125,12 @@ export default function NotesPage() {
                           : t('notes.statusPending')}
                       </span>
                     </div>
+                    <p className="text-xs tabular-nums text-zinc-600 dark:text-zinc-400">
+                      {t('notes.listParticipantProgress', {
+                        current: note.participant_count ?? 0,
+                        threshold: note.threshold,
+                      })}
+                    </p>
                     {note.content_url ? (
                       <a
                         href={note.content_url}
